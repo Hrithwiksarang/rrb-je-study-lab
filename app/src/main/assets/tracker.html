@@ -1,0 +1,4013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1B2A4A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>RRB JE Study Lab</title>
+  <script src="vendor/tailwind.js"></script>
+  <script src="vendor/chart.js"></script>
+  <script src="vendor/lucide.js"></script>
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="study-math.css">
+  <script src="vendor/katex.min.js"></script>
+  <script src="vendor/auto-render.min.js"></script>
+  <script src="study-math.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 1280px) {
+      html { font-size: 18px; }
+      .max-w-4xl { max-width: min(98vw, 1880px); }
+      nav .max-w-4xl { max-width: min(96vw, 1040px); }
+      [class~="text-[9px]"] { font-size: 11px !important; }
+      [class~="text-[10px]"] { font-size: 12px !important; }
+      [class~="text-[11px]"] { font-size: 13px !important; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tap-card { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .tap-card:active { transform: scale(0.985); }
+    .study-note-content { color:#334155; font-size:.95rem; line-height:1.8; overflow-wrap:anywhere; }
+    .study-note-content h2,.study-note-content h3,.study-note-content h4 { color:#0f172a; line-height:1.3; margin:1.5rem 0 .65rem; font-weight:800; }
+    .study-note-content h2 { font-size:1.35rem; padding-bottom:.4rem; border-bottom:1px solid #e2e8f0; }
+    .study-note-content h3 { font-size:1.12rem; }
+    .study-note-content h4 { font-size:1rem; }
+    .study-note-content p { margin:.7rem 0; }
+    .study-note-content ul,.study-note-content ol { margin:.65rem 0 .9rem 1.3rem; padding-left:.5rem; }
+    .study-note-content li { margin:.35rem 0; }
+    .study-figure { margin:1rem auto; text-align:center; }
+    .study-figure img { display:inline-block; max-width:100%; max-height:30rem; object-fit:contain; border-radius:.7rem; border:1px solid #e2e8f0; background:#fff; }
+    .study-figure figcaption { color:#64748b; font-size:.72rem; line-height:1.5; margin:.45rem auto 0; max-width:42rem; }
+    .study-figure-missing { background:#f8fafc; border:1px dashed #cbd5e1; padding:.6rem .8rem; color:#64748b; font-size:.72rem; border-radius:.65rem; }
+    .study-table-wrap { max-width:100%; overflow-x:auto; margin:1rem 0; border:1px solid #cbd5e1; border-radius:.75rem; background:#fff; }
+    .study-table { border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-size:.86rem; line-height:1.55; }
+    .study-table th,.study-table td { min-width:7rem; padding:.65rem .8rem; text-align:left; vertical-align:top; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
+    .study-table th { background:#eaf1fa; color:#172554; font-weight:800; }
+    .study-table tr:last-child td { border-bottom:0; }
+    .study-table th:last-child,.study-table td:last-child { border-right:0; }
+    .study-table tbody tr:nth-child(even) td { background:#f8fafc; }
+    .study-callout { border:1px solid #bfdbfe; border-left:4px solid #2563eb; background:#eff6ff; border-radius:.8rem; padding:.85rem 1rem; margin:1rem 0; }
+    .study-callout>strong { display:block; color:#1e40af; margin-bottom:.25rem; }
+    .study-question { white-space:pre-wrap; line-height:1.65; }
+    .study-subnav[aria-pressed="true"] { background:#1e3a5f; color:#fff; border-color:#1e3a5f; }
+    .mock-studio-tab[aria-pressed="true"] { background:#342c76; color:#fff; border-color:#5143bd; box-shadow:0 4px 12px rgba(79,70,229,.18); }
+    .mock-answer-option { transition:background-color .12s ease,border-color .12s ease,transform .12s ease; }
+    .mock-answer-option:active { transform:scale(.99); }
+    [data-theme=dark] .study-note-content { color:#cbd5e1; }
+    [data-theme=dark] .study-note-content h2,[data-theme=dark] .study-note-content h3,[data-theme=dark] .study-note-content h4 { color:#f8fafc; border-color:#334155; }
+    [data-theme=dark] .study-callout { background:#172554; border-color:#1d4ed8; }
+    [data-theme=dark] { color-scheme:dark; }
+    [data-theme=dark] body { background:#08111f !important; color:#e5edf7 !important; }
+    [data-theme=dark] header { background:#0b1525 !important; border-bottom:1px solid #1e2c40; }
+    [data-theme=dark] nav { background:#0c1728 !important; border-color:#26364c !important; }
+    [data-theme=dark] .bg-white { background:#111d30 !important; color:#e5edf7 !important; }
+    [data-theme=dark] [class*="bg-slate-50"] { background:#0d1829 !important; }
+    [data-theme=dark] [class*="bg-slate-100"] { background:#172438 !important; }
+    [data-theme=dark] [class*="bg-slate-200"] { background:#223149 !important; }
+    [data-theme=dark] [class~="text-slate-900"],[data-theme=dark] [class~="text-slate-800"],[data-theme=dark] [class~="text-slate-700"] { color:#e5edf7 !important; }
+    [data-theme=dark] [class~="text-slate-600"] { color:#c2cede !important; }
+    [data-theme=dark] [class~="text-slate-500"] { color:#98a9bf !important; }
+    [data-theme=dark] [class~="text-slate-400"] { color:#7f91a8 !important; }
+    [data-theme=dark] [class*="border-slate-200"],[data-theme=dark] [class*="border-slate-300"] { border-color:#2a3a51 !important; }
+    [data-theme=dark] [class*="bg-blue-50"],[data-theme=dark] [class*="bg-blue-100"] { background:#172d49 !important; }
+    [data-theme=dark] [class*="bg-teal-50"],[data-theme=dark] [class*="bg-teal-100"] { background:#10333a !important; }
+    [data-theme=dark] [class*="bg-emerald-50"],[data-theme=dark] [class*="bg-emerald-100"] { background:#143628 !important; }
+    [data-theme=dark] [class*="bg-violet-50"],[data-theme=dark] [class*="bg-violet-100"] { background:#28213f !important; }
+    [data-theme=dark] [class*="bg-indigo-50"],[data-theme=dark] [class*="bg-indigo-100"] { background:#202746 !important; }
+    [data-theme=dark] [class*="bg-amber-50"],[data-theme=dark] [class*="bg-amber-100"] { background:#392d18 !important; }
+    [data-theme=dark] [class*="bg-orange-50"],[data-theme=dark] [class*="bg-orange-100"] { background:#3b2819 !important; }
+    [data-theme=dark] [class*="bg-rose-50"],[data-theme=dark] [class*="bg-rose-100"] { background:#3a202d !important; }
+    [data-theme=dark] [class*="text-blue-"] { color:#93c5fd !important; }
+    [data-theme=dark] [class*="text-sky-"] { color:#7dd3fc !important; }
+    [data-theme=dark] [class*="text-teal-"] { color:#5eead4 !important; }
+    [data-theme=dark] [class*="text-emerald-"] { color:#6ee7b7 !important; }
+    [data-theme=dark] [class*="text-violet-"] { color:#c4b5fd !important; }
+    [data-theme=dark] [class*="text-indigo-"] { color:#a5b4fc !important; }
+    [data-theme=dark] [class*="text-amber-"] { color:#fcd989 !important; }
+    [data-theme=dark] [class*="text-orange-"] { color:#fdba74 !important; }
+    [data-theme=dark] [class*="text-rose-"] { color:#fda4af !important; }
+    [data-theme=dark] [class*="text-purple-"] { color:#d8b4fe !important; }
+    [data-theme=dark] [class*="text-[#1B2A4A]"] { color:#c7d2fe !important; }
+    [data-theme=dark] .study-subnav[aria-pressed="true"] { background:#214772 !important; color:#eff6ff !important; border-color:#4b6f98 !important; }
+    [data-theme=dark] .mock-studio-tab[aria-pressed="true"] { background:#473e91 !important; color:#f5f3ff !important; border-color:#7166cb !important; }
+    [data-theme=dark] .mock-answer-option { background:#0d1829 !important; border-color:#33445d !important; color:#d9e4f2 !important; }
+    [data-theme=dark] .mock-answer-option[class*="ring-violet"] { background:#29234a !important; border-color:#887df0 !important; color:#f2efff !important; }
+    [data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea { color:#e5edf7 !important; background:#0c1728 !important; border-color:#33445d !important; color-scheme:dark; }
+    [data-theme=dark] input::placeholder,[data-theme=dark] textarea::placeholder { color:#8192a8 !important; }
+    [data-theme=dark] option { background:#0c1728; color:#e5edf7; }
+    [data-theme=dark] .study-note-content { color:#d1dbea; }
+    [data-theme=dark] .study-note-content h2,[data-theme=dark] .study-note-content h3,[data-theme=dark] .study-note-content h4 { color:#f1f5f9; border-color:#2a3a51; }
+    [data-theme=dark] .study-callout { background:#172d49; border-color:#315782; }
+    [data-theme=dark] .study-callout>strong { color:#bfdbfe; }
+    [data-theme=dark] .study-figure img { background:#fff; border-color:#33445d; }
+    [data-theme=dark] .study-table-wrap { background:#111d30; border-color:#33445d; }
+    [data-theme=dark] .study-table th { background:#20324a; color:#f1f5f9; border-color:#33445d; }
+    [data-theme=dark] .study-table td { border-color:#2a3a51; }
+    [data-theme=dark] .study-table tbody tr:nth-child(even) td { background:#152238; }
+    [data-theme=ocean] body { background:#e0f2fe; }
+    [data-theme=ocean] header { background:#075985; }
+    [data-theme=forest] body { background:#ecfdf5; }
+    [data-theme=forest] header { background:#14532d; }
+  </style>
+<style>@font-face{font-family:Inter;src:url(vendor/dm-sans.woff2);font-weight:100 1000} .desk-return{display:inline-flex;align-items:center;height:30px;padding:0 14px;font:600 12px/1 system-ui;color:#d3ffdf;background:#143d37;text-decoration:none;border-radius:0 0 8px 0}</style></head>
+<body class="min-h-screen flex flex-col"><a class="desk-return" href="index.html">← Study desk</a>
+
+  <!-- Top Android-style App Bar -->
+  <header class="sticky top-0 z-30 bg-[#1B2A4A] text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shrink-0 shadow">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">RRB JE Study Lab</h1>
+          <p id="headerSubtitle" class="text-[11px] text-slate-300 truncate">Mechanical CBT-2 · Notes, PYQs & plan</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerProgressBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">0.0%</span>
+        <button id="btnOpenSettings" type="button" aria-label="Settings and Backup" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/25 transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-white"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-4">
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Completion</span>
+            <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpiCompletion" class="text-2xl font-extrabold text-slate-900 mt-1">0.0%</div>
+          <div id="kpiCompletionSub" class="text-[11px] text-slate-500 mt-0.5">Weighted across 154 topics</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700">Mastered</span>
+            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpiMastered" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div id="kpiMasteredSub" class="text-[11px] text-slate-500 mt-0.5">of 154 total topics</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-700">Study Budget</span>
+            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpiBudget" class="text-2xl font-extrabold text-slate-900 mt-1">560h</div>
+          <div id="kpiBudgetSub" class="text-[11px] text-slate-500 mt-0.5">GA: 140h | Tech: 420h</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-700">Plan Window</span>
+            <span class="w-7 h-7 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center"><i data-lucide="calendar" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpiDays" class="text-2xl font-extrabold text-slate-900 mt-1">56d</div>
+          <div id="kpiDaysSub" class="text-[11px] text-slate-500 mt-0.5">Target: Jan 28, 2027</div>
+        </div>
+      </div>
+
+      <!-- Current Focus Banner -->
+      <div class="bg-gradient-to-r from-[#1B2A4A] to-[#2B4C7E] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Current Focus</div>
+          <div id="dashFocusText" class="text-sm sm:text-base font-bold truncate mt-0.5">Thermal Engineering PDF in progress</div>
+        </div>
+        <button id="btnQuickReviewDue" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-amber-400 text-slate-900 text-xs font-bold hover:bg-amber-300 transition">
+          Review Due
+        </button>
+      </div>
+
+      <!-- Chart Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-bold text-slate-800">Module Budget Hours & Completion</h2>
+          <span class="text-[11px] text-slate-500">Tap a module below to study</span>
+        </div>
+        <div class="relative h-64">
+          <canvas id="moduleChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 10 Module Progress Cards -->
+      <div>
+        <h2 class="text-sm font-bold text-slate-800 mb-2.5 px-0.5">Technical Modules (10)</h2>
+        <div id="moduleCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SYLLABUS -->
+    <section id="view-syllabus" class="hidden space-y-3">
+      <!-- Search & Module Picker -->
+      <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80 space-y-2.5">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="syllabusSearch" type="text" placeholder="Search 154 topics, PDFs, or notes..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <select id="filterModule" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none">
+            <option value="all">All Modules</option>
+          </select>
+          <select id="filterPriority" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none">
+            <option value="all">All Priorities</option>
+            <option value="Core anchor">Core anchor</option>
+            <option value="High-yield">High-yield</option>
+            <option value="Supporting">Supporting</option>
+            <option value="Deprioritize">Deprioritize</option>
+          </select>
+          <select id="filterStatus" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none">
+            <option value="all">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Review Due">Review Due</option>
+            <option value="Mastered">Mastered</option>
+          </select>
+        </div>
+        <div id="syllabusCountBar" class="text-[11px] font-medium text-slate-500 flex items-center justify-between">
+          <span>Showing 154 topics</span>
+          <button id="btnClearFilters" type="button" class="text-blue-600 font-semibold hover:underline">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Topic Cards List -->
+      <div class="flex gap-2"><button id="btnAddTopic" type="button" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Add topic</button><button id="btnManageModules" type="button" class="px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold">Add module</button></div><div id="topicsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: DAILY LOG -->
+    <section id="view-daily" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-4">
+          <div>
+            <div class="text-[11px] text-slate-500 font-medium">Days Done</div>
+            <div id="dlSummaryDays" class="text-base font-extrabold text-emerald-700">0 / 56</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-500 font-medium">GA Actual</div>
+            <div id="dlSummaryGA" class="text-base font-extrabold text-blue-700">0.0h</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-500 font-medium">Tech Actual</div>
+            <div id="dlSummaryTech" class="text-base font-extrabold text-indigo-700">0.0h</div>
+          </div>
+        </div>
+        <select id="filterDailyStatus" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700">
+          <option value="all">All 56 Days</option>
+          <option value="Planned">Planned</option>
+          <option value="Done">Done</option>
+          <option value="Partial">Partial</option>
+          <option value="Skipped">Skipped</option>
+        </select>
+      </div>
+
+      <div id="dailyLogList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 4: MOCKS & RULES -->
+    <section id="view-mocks" class="hidden space-y-4">
+      <section id="mockStudio" class="space-y-3">
+        <div class="rounded-2xl p-4 sm:p-5 text-white shadow-sm bg-gradient-to-r from-[#342c76] via-[#5143bd] to-[#0f766e]">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div><div class="text-[10px] font-bold uppercase tracking-[.16em] text-violet-200">Question Bank · ClearTest format</div><h2 class="text-xl font-extrabold mt-1">Mock Test Studio</h2><p class="text-xs text-violet-100 mt-1 max-w-2xl">Import MCQs from YAML, assign syllabus codes automatically, then build a timed mock from your bank.</p></div>
+            <div class="text-right"><div id="mockBankCountHero" class="text-2xl font-extrabold">0</div><div class="text-[10px] text-violet-100">saved questions</div></div>
+          </div>
+        </div>
+        <div id="mockStudioLanding" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="mockBankTab" class="mock-studio-tab rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-600" aria-pressed="true">Question bank</button>
+            <button type="button" id="mockYamlTab" class="mock-studio-tab rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-600" aria-pressed="false">Add from YAML</button>
+          </div>
+
+          <div id="mockBankPanel" class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Saved question blocks · stored on this device</div>
+              <div id="mockCategoryBlocks" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="mockBankSearch" type="search" placeholder="Search question, topic, or ID…" class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+              <select id="mockBankModule" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"><option value="all">All modules</option></select>
+              <select id="mockBankCognitive" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"><option value="all">All question types</option><option>Recall</option><option>Conceptual</option><option>Applied/Numerical</option></select>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="mockBankCount" class="text-[11px] text-slate-500">No questions saved yet.</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="mockSelectVisible" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">Select visible</button>
+                <button type="button" id="mockClearSelection" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">Clear selection</button>
+                <button type="button" id="mockExportYaml" class="px-3 py-2 rounded-xl bg-blue-50 text-blue-800 text-[11px] font-bold">Export bank YAML</button>
+                <button type="button" id="mockBuildTest" class="px-3 py-2 rounded-xl bg-[#1B2A4A] text-white text-[11px] font-bold" disabled>Build timed mock (0)</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 max-w-sm">
+              <div><label class="block text-[10px] font-bold text-slate-600 mb-1" for="mockTestDuration">Test time (minutes)</label><input id="mockTestDuration" type="number" min="1" max="600" value="30" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-600 mb-1" for="mockDefaultPenalty">Default negative mark</label><input id="mockDefaultPenalty" type="number" min="0" max="1" step="0.001" value="0.333" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" /></div>
+            </div>
+            <div id="mockBankList" class="space-y-2"></div>
+            <div id="mockBankPager" class="flex items-center justify-between gap-2"></div>
+            <div id="mockAttemptHistory" class="border-t border-slate-200 pt-3"></div>
+          </div>
+
+          <div id="mockYamlPanel" class="hidden bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="rounded-xl border border-violet-200 bg-violet-50 p-3 text-[11px] leading-relaxed text-violet-950">
+              <strong>Upload a question set into a category</strong><br>Choose the module for this file (for example, <strong>Thermal Engineering</strong>). The app reads every question, maps its topic to a blueprint micro-topic when possible, assigns the next code and question number, then saves the whole set into that device’s local category block. Unmatched topics go into that module’s General / Mixed block. The checker validates fields and syllabus mapping; review answer keys for correctness.
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-1" for="mockYamlCategory">Save this YAML under</label>
+              <select id="mockYamlCategory" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl"><option value="auto">Auto-detect category from file and questions</option></select>
+              <p id="mockYamlCategoryHint" class="mt-1 text-[10px] text-slate-500">For files with subsection labels instead of module names, select the module here.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <button type="button" id="mockLoadTemplate" class="px-3 py-2 rounded-xl bg-violet-50 text-violet-800 text-[11px] font-bold">Load YAML template</button>
+              <button type="button" id="mockDownloadJsonSample" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 text-[11px] font-bold">Download JSON sample</button>
+              <button type="button" id="mockDownloadYamlSample" class="px-3 py-2 rounded-xl bg-blue-50 text-blue-800 text-[11px] font-bold">Download YAML sample</button>
+              <label class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold cursor-pointer">Open .yaml / .yml / .json<input id="mockYamlFile" type="file" accept=".yaml,.yml,.json,application/json,text/yaml,text/plain" class="hidden" /></label>
+              <span id="mockYamlFilename" class="text-[10px] text-slate-500">Paste or select a file</span>
+            </div>
+            <textarea id="mockYamlInput" rows="17" spellcheck="false" placeholder="title: RRB JE Mechanical — Practice Set&#10;duration_minutes: 30&#10;subject: RRB JE Mechanical&#10;questions:&#10;  - topic: Thermal Engineering&#10;    subtopic: IC Engines&#10;    cognitive_type: Conceptual&#10;    question: >-&#10;      Paste the question stem here.&#10;    options:&#10;      - Option A&#10;      - Option B&#10;      - Option C&#10;      - Option D&#10;    answer: A&#10;    explanation: >-&#10;      Add a verified explanation here." class="w-full min-h-[320px] px-3 py-3 rounded-xl border border-slate-200 bg-slate-50 text-xs leading-relaxed font-mono focus:outline-none focus:ring-2 focus:ring-violet-400"></textarea>
+            <p class="-mt-1 text-[10px] leading-relaxed text-slate-500">For long question or explanation text, use <code class="rounded bg-slate-100 px-1 py-0.5">>-</code> and indent each continuation line two spaces past its field. Wrapped single-quoted text is also accepted.</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2"><button type="button" id="mockPreviewYaml" class="px-3 py-2 rounded-xl bg-violet-100 text-violet-900 text-xs font-bold">Validate & assign IDs</button><button type="button" id="mockClearYaml" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Clear</button></div>
+              <button type="button" id="mockAddYamlToBank" class="px-4 py-2 rounded-xl bg-[#1B2A4A] text-white text-xs font-bold" disabled>Save questions to local bank</button>
+            </div>
+            <div id="mockYamlStatus" class="hidden rounded-xl p-3 text-xs"></div>
+            <div id="mockYamlPreview" class="hidden space-y-2"></div>
+            <details class="rounded-xl border border-slate-200 p-3">
+              <summary class="cursor-pointer text-xs font-bold text-slate-700">6-digit code registry</summary>
+              <div id="mockCodeRegistry" class="mt-3 space-y-2"></div>
+            </details>
+          </div>
+        </div>
+
+        <div id="mockRunner" class="hidden bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-wider text-violet-700">Timed mock</div><h3 id="mockRunnerTitle" class="text-sm font-extrabold text-slate-900 truncate">Mock Test</h3><div id="mockRunnerProgress" class="text-[11px] text-slate-500 mt-0.5">Question 1</div></div>
+            <div class="flex items-center gap-2"><span id="mockRunnerTimer" class="rounded-xl bg-slate-100 px-3 py-2 text-sm font-extrabold text-slate-800 tabular-nums">30:00</span><button type="button" id="mockRunnerExit" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">Exit</button></div>
+          </div>
+          <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="mockRunnerProgressBar" class="h-full bg-violet-500 rounded-full" style="width:0%"></div></div>
+          <div class="flex flex-wrap gap-1.5 items-center"><span id="mockRunnerId" class="rounded-md bg-violet-50 text-violet-800 px-2 py-1 text-[10px] font-extrabold"></span><span id="mockRunnerTopic" class="rounded-md bg-blue-50 text-blue-800 px-2 py-1 text-[10px] font-bold"></span><span id="mockRunnerMarks" class="ml-auto text-[10px] font-bold text-slate-500"></span></div>
+          <div id="mockRunnerQuestion" class="text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-wrap"></div>
+          <div id="mockRunnerOptions" class="space-y-2"></div>
+          <div class="flex flex-wrap gap-2 pt-1"><button type="button" id="mockRunnerMark" class="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 text-[11px] font-bold">☆ Mark for review</button><button type="button" id="mockRunnerClear" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">Clear answer</button><button type="button" id="mockRunnerPrev" class="ml-auto px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">← Previous</button><button type="button" id="mockRunnerNext" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-[11px] font-bold">Save & Next →</button></div>
+          <div class="border-t border-slate-200 pt-3"><div class="flex justify-between items-center gap-2 mb-2"><span class="text-[10px] font-bold text-slate-600">Question palette</span><span id="mockRunnerCounts" class="text-[10px] text-slate-500"></span></div><div id="mockRunnerPalette" class="flex flex-wrap gap-1.5"></div></div>
+          <button type="button" id="mockRunnerSubmit" class="w-full py-2.5 rounded-xl bg-[#1B2A4A] text-white text-xs font-bold">Submit mock</button>
+        </div>
+
+        <div id="mockResults" class="hidden bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Mock complete</div><h3 id="mockResultTitle" class="text-lg font-extrabold text-slate-900 mt-1">Results</h3><p id="mockResultSummary" class="text-xs text-slate-600 mt-1"></p></div>
+          <div id="mockResultStats" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          <div id="mockResultReview" class="space-y-2"></div>
+          <button type="button" id="mockResultsBack" class="px-4 py-2 rounded-xl bg-[#1B2A4A] text-white text-xs font-bold">Back to question bank</button>
+        </div>
+      </section>
+
+      <div id="mockPlanExtras" class="space-y-4">
+      <div>
+        <h2 class="text-sm font-bold text-slate-800 mb-2">Weekly CBT-2 Mocks (8 Weeks)</h2>
+        <div id="mocksList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-violet-900 mb-2.5 flex items-center gap-1.5">
+          <i data-lucide="timer" class="w-4 h-4 text-violet-600"></i> Two-Pass Exam Protocol
+        </h2>
+        <div id="protocolList" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-rose-900 mb-2.5 flex items-center gap-1.5">
+          <i data-lucide="ban" class="w-4 h-4 text-rose-600"></i> Excluded & Deprioritized Topics
+        </h2>
+        <div id="exclusionsList" class="space-y-2"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Study Library: strategic analysis, bundled LaTeX notes, and source PYQs -->
+    <section id="view-study" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 sm:p-5 text-white shadow-sm bg-gradient-to-r from-[#14253f] via-[#1e3a5f] to-[#0f766e]">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-bold tracking-[.18em] uppercase text-teal-200">RRB JE · CBT-2 · Mechanical & Allied</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Study with the paper pattern</h2>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl">Your LaTeX notebooks, audited exam trends, and 500 topic-wise PYQs in one searchable library.</p>
+          </div>
+          <div class="flex gap-2 text-[11px] font-semibold">
+            <a class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25" href="reference/strategic-analysis.pdf" target="_blank" rel="noopener">Analysis PDF</a>
+            <a class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25" href="reference/topicwise-500-pyqs.pdf" target="_blank" rel="noopener">PYQ PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" data-study-view="strategy" aria-pressed="true" class="study-subnav rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-xs font-bold text-slate-600">Strategy</button>
+        <button type="button" data-study-view="notes" aria-pressed="false" class="study-subnav rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-xs font-bold text-slate-600">Study notes</button>
+        <button type="button" data-study-view="mcq-test" aria-pressed="false" class="study-subnav rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-xs font-bold text-slate-600">MCQ test</button>
+        <button type="button" data-study-view="pyqs" aria-pressed="false" class="study-subnav rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-xs font-bold text-slate-600">PYQ practice</button>
+      </div>
+
+      <div id="study-panel-strategy" class="space-y-3">
+        <div id="studyStrategyStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="studyStrategyInsights" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div><h3 class="text-sm font-extrabold text-slate-900">Module weight and momentum</h3><p class="text-[11px] text-slate-500 mt-0.5">Counts from 500 questions across five papers; momentum compares 2019 with 2025–26.</p></div>
+            <span class="shrink-0 text-[10px] px-2 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold">10 modules</span>
+          </div>
+          <div id="studyStrategyModules" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950">
+          <strong>Exam-shape takeaways</strong>
+          <ul class="list-disc pl-5 mt-1.5 space-y-1">
+            <li>The analysis reports 150 questions in 120 minutes, including 100 technical questions; wrong answers carry a one-third-mark penalty.</li>
+            <li>The July 2026 paper had exactly 10 questions from each technical module. Across all five papers, the analysis classifies 9.8% as numerical and reports conceptual plus applied questions rising to 56% in 2026.</li>
+            <li>The technical block took an estimated 75.1 minutes in 2026 versus 51.1 minutes in 2019. Practise quick first passes and return to time-consuming calculations.</li>
+            <li>The report identifies zero-yield areas in its five-paper sample. Treat these as a time-priority signal, not a guarantee about future papers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="study-panel-notes" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="notesSubject" class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+            <input id="notesSearch" type="search" placeholder="Find a note section…" class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+          </div>
+          <p id="notesSourceHint" class="text-[11px] text-slate-500"></p>
+          <div id="notesPageList" class="space-y-2"></div>
+        </div>
+        <div id="studyReader" class="hidden bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80"></div>
+        <div class="text-[11px] text-slate-500 px-1">Text, equations, and 144 directly referenced figures are bundled from the supplied LaTeX notebooks.</div>
+      </div>
+
+      <div id="study-panel-mcq-test" class="hidden space-y-3">
+        <div class="rounded-2xl p-4 text-white shadow-sm bg-gradient-to-r from-[#342c76] via-[#5143bd] to-[#0f766e]">
+          <div class="text-[10px] font-bold uppercase tracking-[.16em] text-violet-200">Practice from your local YAML bank</div>
+          <h3 class="mt-1 text-lg font-extrabold">MCQ test by topic</h3>
+          <p class="mt-1 text-xs text-violet-100">Choose a module and micro-topic. Questions load by their 6-digit blueprint code so each test stays in the right section.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div><label for="studyMcqModule" class="block text-[10px] font-bold text-slate-600 mb-1">Topic / module</label><select id="studyMcqModule" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl"></select></div>
+            <div><label for="studyMcqSubtopic" class="block text-[10px] font-bold text-slate-600 mb-1">Subtopic / code</label><select id="studyMcqSubtopic" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" disabled><option value="">Choose a topic first</option></select></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><div id="studyMcqCode" class="text-[10px] font-extrabold text-violet-800">Select a topic and subtopic</div><p id="studyMcqCount" class="text-[10px] text-slate-500 mt-0.5">Questions imported from YAML will appear here by ID.</p></div>
+            <div class="flex gap-2"><button id="studyMcqLoad" type="button" class="px-3 py-2 rounded-xl bg-violet-100 text-violet-900 text-[11px] font-bold">Load questions</button><button id="studyMcqCheck" type="button" class="px-3 py-2 rounded-xl bg-[#1B2A4A] text-white text-[11px] font-bold" disabled>Check answers</button></div>
+          </div>
+          <div id="studyMcqResult" class="hidden rounded-xl p-3 text-xs"></div>
+        </div>
+        <div id="studyMcqList" class="space-y-2.5"></div>
+        <div id="studyMcqEmpty" class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center">
+          <div class="text-sm font-bold text-slate-700">No MCQs loaded for this topic yet</div>
+          <p class="mt-1 text-xs text-slate-500">Upload a YAML set in Mocks. The saved questions will be grouped here by blueprint ID.</p>
+          <button type="button" id="studyMcqOpenMocks" class="mt-3 px-3 py-2 rounded-xl bg-violet-100 text-violet-900 text-[11px] font-bold">Open YAML question bank</button>
+        </div>
+      </div>
+
+      <div id="study-panel-pyqs" class="hidden space-y-3">
+        <div id="pyqBrowseView" class="space-y-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="pyqSearch" type="search" placeholder="Search questions or concepts…" class="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+            <select id="pyqModuleFilter" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"><option value="all">All modules</option></select>
+            <select id="pyqPaperFilter" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"><option value="all">All papers</option></select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><p id="pyqCount" class="text-[11px] text-slate-500">Loading questions…</p><p id="pyqAnswerKeySummary" class="mt-1 text-[10px] text-slate-500"></p></div>
+            <div class="grid grid-cols-2 sm:flex gap-2 items-end">
+              <label class="text-[10px] font-bold text-slate-600">Questions<select id="pyqTestSize" class="mt-1 block w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="all">All filtered</option></select></label>
+              <label class="text-[10px] font-bold text-slate-600">Time (min)<input id="pyqTestDuration" type="number" min="1" max="300" value="30" class="mt-1 block w-full sm:w-24 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></label>
+              <button id="btnPyqStartTest" type="button" class="col-span-2 sm:col-span-1 px-4 py-2.5 rounded-xl bg-[#1B2A4A] text-white text-xs font-bold">Start PYQ test</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] leading-relaxed text-amber-950"><strong>Answer-key notes:</strong> The first supplied, verified key is used for scoring. Differences in the second key are flagged in review; one question is unanswerable because its source figure is missing. <a class="font-bold underline" href="reference/answer-key-verified.md" target="_blank">Verified key</a> · <a class="font-bold underline" href="reference/answer-key-cross-check.md" target="_blank">Cross-check key</a></div>
+        </div>
+        <div id="pyqList" class="space-y-2.5"></div>
+        <div id="pyqPager" class="flex items-center justify-between gap-2"></div>
+        <div id="pyqTestHistory" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80"></div>
+        </div>
+
+        <div id="pyqRunner" class="hidden bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div><div class="text-[10px] font-bold uppercase tracking-wider text-violet-700">PYQ test</div><h3 id="pyqRunnerTitle" class="text-sm font-extrabold text-slate-900">RRB JE PYQ test</h3><div id="pyqRunnerProgress" class="text-[11px] text-slate-500 mt-0.5">Question 1</div></div>
+            <div class="flex items-center gap-2"><span id="pyqRunnerTimer" class="rounded-xl bg-slate-100 px-3 py-2 text-sm font-extrabold text-slate-800 tabular-nums">30:00</span><button id="pyqRunnerExit" type="button" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">Exit</button></div>
+          </div>
+          <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="pyqRunnerProgressBar" class="h-full bg-violet-500 rounded-full" style="width:0%"></div></div>
+          <div class="flex flex-wrap gap-1.5 items-center"><span id="pyqRunnerPaper" class="rounded-md bg-blue-50 text-blue-800 px-2 py-1 text-[10px] font-bold"></span><span id="pyqRunnerModule" class="rounded-md bg-teal-50 text-teal-800 px-2 py-1 text-[10px] font-bold"></span><span id="pyqRunnerId" class="ml-auto rounded-md bg-violet-50 text-violet-800 px-2 py-1 text-[10px] font-extrabold"></span></div>
+          <div id="pyqRunnerStem" class="study-question rounded-xl bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-900"></div>
+          <div id="pyqRunnerOptions" class="grid grid-cols-4 gap-2"></div>
+          <div class="flex flex-wrap gap-2"><button id="pyqRunnerMark" type="button" class="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 text-[11px] font-bold">☆ Mark for review</button><button id="pyqRunnerPrev" type="button" class="ml-auto px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">← Previous</button><button id="pyqRunnerNext" type="button" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-[11px] font-bold">Save & Next →</button></div>
+          <div class="border-t border-slate-200 pt-3"><div class="flex justify-between items-center gap-2 mb-2"><span class="text-[10px] font-bold text-slate-600">Question palette</span><span id="pyqRunnerCounts" class="text-[10px] text-slate-500"></span></div><div id="pyqRunnerPalette" class="flex flex-wrap gap-1.5"></div></div>
+          <button id="pyqRunnerSubmit" type="button" class="w-full py-2.5 rounded-xl bg-[#1B2A4A] text-white text-xs font-bold">Submit test</button>
+        </div>
+
+        <div id="pyqResults" class="hidden bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Test complete</div><h3 id="pyqResultTitle" class="text-lg font-extrabold text-slate-900 mt-1">Results</h3><p id="pyqResultSummary" class="text-xs text-slate-600 mt-1"></p></div>
+          <div id="pyqResultStats" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          <div id="pyqResultReview" class="space-y-2"></div>
+          <button id="pyqResultsBack" type="button" class="px-4 py-2 rounded-xl bg-[#1B2A4A] text-white text-xs font-bold">Back to PYQ practice</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Android Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(15,23,42,0.06)]">
+    <div class="max-w-4xl mx-auto grid grid-cols-5 h-16">
+      <button type="button" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-blue-600 font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="text-[11px]">Dashboard</span>
+      </button>
+      <button type="button" data-tab="syllabus" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        <span class="text-[11px]">Syllabus</span>
+      </button>
+      <button type="button" data-tab="study" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i data-lucide="library" class="w-5 h-5"></i>
+        <span class="text-[11px]">Study</span>
+      </button>
+      <button type="button" data-tab="daily" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span class="text-[11px]">Daily Log</span>
+      </button>
+      <button type="button" data-tab="mocks" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <i data-lucide="award" class="w-5 h-5"></i>
+        <span class="text-[11px]">Mocks</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Topic Edit Modal -->
+  <div id="modalTopic" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="mtModule" class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Module</span>
+          <h3 id="mtTitle" class="text-base font-bold text-slate-900 mt-0.5">Topic Title</h3>
+        </div>
+        <button id="btnCloseTopicModal" type="button" class="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+          <select id="mtStatus" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Review Due">Review Due</option>
+            <option value="Mastered">Mastered</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">First Pass Date</label>
+          <input id="mtFirstPass" type="date" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+      </div>
+
+      <div id="mtSpacedPreview" class="bg-slate-50 rounded-xl p-2.5 text-xs text-slate-600 grid grid-cols-4 gap-1.5 text-center border border-slate-200/70"></div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Notes / Mistakes</label>
+        <textarea id="mtNotes" rows="3" placeholder="Key traps, formula reminders, or mistakes..." class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"></textarea>
+      </div>
+
+      <button id="btnDeleteTopic" type="button" class="w-full py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-bold">Delete Topic</button>
+      <button id="btnSaveTopic" type="button" class="w-full py-2.5 rounded-xl bg-[#1B2A4A] text-white text-sm font-bold hover:bg-[#2B4C7E] transition">
+        Save Topic Progress
+      </button>
+    </div>
+  </div>
+
+  <!-- Daily Log Edit Modal -->
+  <div id="modalDaily" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="mdTitle" class="text-base font-bold text-slate-900">Edit Day</h3>
+        <button id="btnCloseDailyModal" type="button" class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">GA Actual (h)</label>
+          <input id="mdGaActual" type="number" step="0.5" min="0" max="24" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tech Actual (h)</label>
+          <input id="mdTechActual" type="number" step="0.5" min="0" max="24" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Day Status</label>
+        <select id="mdStatus" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+          <option value="Planned">Planned</option>
+          <option value="Done">Done</option>
+          <option value="Partial">Partial</option>
+          <option value="Skipped">Skipped</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Technical Focus / Module</label>
+        <input id="mdTechFocus" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">GA Focus</label>
+          <input id="mdGaFocus" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Recall Due Today</label>
+          <input id="mdRecall" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+      </div>
+      <button id="btnSaveDaily" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition">
+        Save Day Log
+      </button>
+    </div>
+  </div>
+
+  <!-- Mock Edit Modal -->
+  <div id="modalMock" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="mmTitle" class="text-base font-bold text-slate-900">Edit Mock</h3>
+        <button id="btnCloseMockModal" type="button" class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Score</label>
+          <input id="mmScore" type="number" step="0.33" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">GA Score</label>
+          <input id="mmGa" type="number" step="0.33" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tech Score</label>
+          <input id="mmTech" type="number" step="0.33" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Attempted</label>
+          <input id="mmAttempted" type="number" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Incorrect</label>
+          <input id="mmIncorrect" type="number" class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+          <select id="mmStatus" class="w-full px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Reviewed">Reviewed</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Main Error Pattern</label>
+        <input id="mmError" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Corrective Drill</label>
+        <input id="mmDrill" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+      </div>
+      <button id="btnSaveMock" type="button" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-sm font-bold hover:bg-violet-700 transition">
+        Save Mock Result
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Plan Settings & Backup</h3>
+        <button id="btnCloseSettings" type="button" class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div><label class="block text-xs font-semibold text-slate-600 mb-1">Theme</label><select id="setTheme" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl"><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="forest">Forest</option></select></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Plan start</label><input id="setStartDate" type="date" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" /></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Target date</label><input id="setTargetDate" type="date" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" /></div></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Daily study start time</label><input id="setStudyTime" type="time" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" /></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Study Hours / Day</label>
+          <input id="setHours" type="number" step="0.5" min="1" max="18" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">GA Share (%)</label>
+          <input id="setGaShare" type="number" step="5" min="5" max="80" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Current Focus</label>
+        <input id="setFocus" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+      </div>
+      <button id="btnSaveSettings" type="button" class="w-full py-2.5 rounded-xl bg-[#1B2A4A] text-white text-sm font-bold hover:bg-[#2B4C7E] transition">
+        Update Plan Settings
+      </button>
+
+      <div class="pt-2 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+        <button id="btnExportJson" type="button" class="py-2 px-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100">
+          Export Backup (.json)
+        </button>
+        <label class="py-2 px-3 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold hover:bg-blue-100 text-center cursor-pointer">
+          Import Backup
+          <input id="inputImportJson" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+      <button id="btnResetAll" type="button" class="w-full py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">
+        Reset All Progress
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script src="./study-content.js"></script>
+  <script src="./mock-studio.js"></script>
+  <script>
+    const INITIAL_DATA = {
+  "plan": {
+    "startDate": "2026-12-04",
+    "targetDate": "2027-01-28",
+    "days": 56,
+    "hoursPerDay": 10,
+    "gaShare": 0.25,
+    "currentFocus": "Thermal Engineering PDF in progress"
+  },
+  "modules": [
+    {
+      "id": "thermal_engineering",
+      "name": "Thermal Engineering",
+      "shortName": "Thermal Engineering",
+      "share": 0.123,
+      "status": "In Progress",
+      "color": "#EA580C"
+    },
+    {
+      "id": "fluid_mechanics",
+      "name": "Fluid Mechanics & Hydraulic Machinery",
+      "shortName": "Fluid Mechanics",
+      "share": 0.108,
+      "status": "Not Started",
+      "color": "#0284C7"
+    },
+    {
+      "id": "engineering_mechanics",
+      "name": "Engineering Mechanics",
+      "shortName": "Engineering Mechanics",
+      "share": 0.103,
+      "status": "Not Started",
+      "color": "#4F46E5"
+    },
+    {
+      "id": "welding",
+      "name": "Welding",
+      "shortName": "Welding",
+      "share": 0.103,
+      "status": "Not Started",
+      "color": "#D97706"
+    },
+    {
+      "id": "material_science",
+      "name": "Material Science",
+      "shortName": "Material Science",
+      "share": 0.098,
+      "status": "Not Started",
+      "color": "#059669"
+    },
+    {
+      "id": "grinding_finishing",
+      "name": "Grinding & Finishing Processes",
+      "shortName": "Grinding & Finishing",
+      "share": 0.095,
+      "status": "Not Started",
+      "color": "#0D9488"
+    },
+    {
+      "id": "industrial_management",
+      "name": "Industrial Management",
+      "shortName": "Industrial Management",
+      "share": 0.095,
+      "status": "Not Started",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "machining",
+      "name": "Machining",
+      "shortName": "Machining",
+      "share": 0.094,
+      "status": "Not Started",
+      "color": "#E11D48"
+    },
+    {
+      "id": "metrology",
+      "name": "Metrology",
+      "shortName": "Metrology",
+      "share": 0.094,
+      "status": "Not Started",
+      "color": "#0891B2"
+    },
+    {
+      "id": "strength_of_materials",
+      "name": "Strength of Materials",
+      "shortName": "Strength of Materials",
+      "share": 0.087,
+      "status": "Not Started",
+      "color": "#9333EA"
+    }
+  ],
+  "topics": [
+    {
+      "id": 1,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Thermodynamic systems, properties, units and temperature measurement",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "First-law applications, heat, work, enthalpy and common processes",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Second-law statements, entropy and process direction",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Carnot cycle, Carnot theorem and efficiency traps",
+      "priority": "Core anchor",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Otto cycle sequence, efficiency and compression-ratio reasoning",
+      "priority": "Core anchor",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Diesel and dual cycles: process sequence and comparison",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Four-stroke and two-stroke engine operation and timing",
+      "priority": "High-yield",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 8,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Ignition systems, firing order and SI/CI distinction",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 9,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Combustion, pre-ignition, knock, octane and cetane selection",
+      "priority": "High-yield",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 10,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Engine lubrication and cooling systems: selection and faults",
+      "priority": "High-yield",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Engine performance terms, Morse test and heat-balance concepts",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 12,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Single-stage and two-stage compressors, intercooling and optimum pressure",
+      "priority": "Core anchor",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 13,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Rotary compressors and blowers: operating principles and applications",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 14,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Refrigeration cycles, VCRS components and performance factors",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 15,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Absorption refrigeration, refrigerants and leak-detection concepts",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 16,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Psychrometry, moist-air properties and process-chart interpretation",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 17,
+      "moduleId": "thermal_engineering",
+      "moduleName": "Thermal Engineering",
+      "shortModule": "Thermal Engineering",
+      "topic": "Conduction, convection, radiation, insulation and critical radius",
+      "priority": "Supporting",
+      "pdf": "Thermal Engineering.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 18,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Fluid properties: viscosity, compressibility, surface tension and capillarity",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 19,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Pressure concepts, hydrostatic law and manometer selection",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 20,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Hydrostatic force, centre of pressure and buoyancy",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 21,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Flow classification, velocity fields and continuity",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 22,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Euler/Bernoulli reasoning, assumptions and real-fluid losses",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 23,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Venturimeter, orifice meter and Pitot tube: selection and traps",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 24,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Momentum equation and force on bends or jets",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 25,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Orifices, mouthpieces and discharge behavior",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 26,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Pipe friction, minor losses, HGL/TEL and water hammer",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 27,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Boundary layer and flow-regime concepts",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 28,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Centrifugal, axial and radial pump types and applications",
+      "priority": "Core anchor",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 29,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Pump casings, impeller flow, heads, work and efficiency concepts",
+      "priority": "Core anchor",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 30,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Pump curves, operating point and series/parallel selection",
+      "priority": "Core anchor",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 31,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Priming, cavitation, NPSH and pump fault diagnosis",
+      "priority": "High-yield",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 32,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Reciprocating pumps, slip and air vessels",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 33,
+      "moduleId": "fluid_mechanics",
+      "moduleName": "Fluid Mechanics & Hydraulic Machinery",
+      "shortModule": "Fluid Mechanics",
+      "topic": "Hydraulic presses, accumulators and transmission equipment",
+      "priority": "Supporting",
+      "pdf": "Fluid Mechanics & Hydraulic Machinery.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 34,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "SI units, prefixes, scalars, vectors and force representation",
+      "priority": "Supporting",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 35,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Force resultants, resolution and free-body diagrams",
+      "priority": "Core anchor",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 36,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Moments, Varignon principle, parallel forces and couples",
+      "priority": "Core anchor",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 37,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Coplanar force equilibrium and Lami theorem",
+      "priority": "Core anchor",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 38,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Support reactions and equivalent beam loading",
+      "priority": "Core anchor",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 39,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Centroid and centre of gravity of composite areas",
+      "priority": "Supporting",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 40,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Area moment of inertia and radius of gyration",
+      "priority": "Supporting",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 41,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Static friction, friction angle and angle of repose",
+      "priority": "Core anchor",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 42,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Inclined-plane friction and impending-motion direction traps",
+      "priority": "Core anchor",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 43,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Ladder and wedge friction: force reasoning",
+      "priority": "High-yield",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 44,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Simple lifting machines: efficiency, reversibility and self-locking",
+      "priority": "Supporting",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 45,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Perfect frames/trusses: assumptions and basic member-force reasoning",
+      "priority": "Supporting",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 46,
+      "moduleId": "engineering_mechanics",
+      "moduleName": "Engineering Mechanics",
+      "shortModule": "Engineering Mechanics",
+      "topic": "Linear and relative motion, work, power and energy concepts",
+      "priority": "Supporting",
+      "pdf": "Engineering Mechanics.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 47,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Joining-process classification and process selection",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 48,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Thermit and electroslag welding: applications and limits",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 49,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Oxy-acetylene flame types and forehand/backhand technique",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 50,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Arc generation, heat distribution and oxide-cleaning action",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 51,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "DCSP/DCEP/AC polarity selection and reversed-pair traps",
+      "priority": "High-yield",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 52,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "TIG/GTAW shielding gas, electrode and defect troubleshooting",
+      "priority": "High-yield",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 53,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "MIG/MAG shielding, transfer and process selection",
+      "priority": "High-yield",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 54,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Resistance spot/seam, projection and flash-butt welding",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 55,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Solid-state welding processes and applications",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 56,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Oxy-fuel cutting, edge preparation and gouging faults",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 57,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Weld defects and cracks: causes and corrective actions",
+      "priority": "High-yield",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 58,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Electrode classification, coating and material selection",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 59,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Preheat, interpass temperature and post-weld heat treatment",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 60,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Visual inspection and weld test selection",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 61,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "DPT, UT and RT: principles, limits and NDT selection",
+      "priority": "High-yield",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 62,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Brazing and soldering: wetting, flux, alloys and joint choice",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 63,
+      "moduleId": "welding",
+      "moduleName": "Welding",
+      "shortModule": "Welding",
+      "topic": "Joint geometry, weld dimensions and symbol interpretation",
+      "priority": "Supporting",
+      "pdf": "Welding.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 64,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Stress-strain behavior, yield, ductility, toughness and impact",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 65,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Creep, fatigue and ductile-to-brittle transition",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 66,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Hardness tests and material-selection implications",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 67,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Alloy-steel selection by properties and application",
+      "priority": "High-yield",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 68,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Stainless-steel grades, passivation and service selection",
+      "priority": "High-yield",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 69,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Specialty alloys and high-temperature material choice",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 70,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Iron-carbon phases: brief recognition only; deprioritize trivia",
+      "priority": "Deprioritize",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 71,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "TTT/CCT transformations and heat-treatment selection",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 72,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Annealing, normalizing, quenching and tempering",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 73,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Hardenability, Jominy test and case hardening",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 74,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Precipitation hardening, recovery and recrystallization",
+      "priority": "Supporting",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 75,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Electrochemical corrosion and coating selection",
+      "priority": "High-yield",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 76,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Parkerising, anodizing, electroplating and hot dipping",
+      "priority": "High-yield",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 77,
+      "moduleId": "material_science",
+      "moduleName": "Material Science",
+      "shortModule": "Material Science",
+      "topic": "Wear, corrosion and elevated-temperature material selection",
+      "priority": "High-yield",
+      "pdf": "Material Science.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 78,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Abrasive machining, conventional abrasives and superabrasives",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 79,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Wheel bond, construction, designation and material-based selection",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 80,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Soft versus hard wheel selection and reversed-grade traps",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 81,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Grinding kinematics, forces and specific-energy concepts",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 82,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Wheel wear, loading, glazing, truing and dressing diagnosis",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 83,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Grinding ratio and material-removal concepts",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 84,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Surface, cylindrical, centreless and internal grinding comparison",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 85,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Honing and lapping: purpose, motion and finish",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 86,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Superfinishing, polishing, buffing and electropolishing",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 87,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Deburring processes and defect selection",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 88,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Shot peening and residual-stress effects",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 89,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Roller burnishing and ballizing",
+      "priority": "Supporting",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 90,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Electroplating, electroless plating and electroforming",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 91,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Conversion coatings, parkerising and thermal coatings",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 92,
+      "moduleId": "grinding_finishing",
+      "moduleName": "Grinding & Finishing Processes",
+      "shortModule": "Grinding & Finishing",
+      "topic": "Choose finishing process by tolerance, material and surface",
+      "priority": "High-yield",
+      "pdf": "Grinding & Finishing Processes.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 93,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Product design, standardization and production-planning functions",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 94,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Routing, scheduling, loading, dispatching and Gantt charts",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 95,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "MRP inputs, outputs and shop-floor implications",
+      "priority": "Core anchor",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 96,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Inventory objectives, reorder point, lead time and stock levels",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 97,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "ABC selective inventory control and classification traps",
+      "priority": "Core anchor",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 98,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "EOQ assumptions, trade-offs and limited arithmetic",
+      "priority": "Core anchor",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 99,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Material-handling principles and equipment selection",
+      "priority": "High-yield",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 100,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Conveyors and belt systems: use cases and faults",
+      "priority": "High-yield",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 101,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Hoists and cranes: selection, unit loads and applications",
+      "priority": "High-yield",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 102,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "CPM networks, critical path, forward/backward pass and float",
+      "priority": "Core anchor",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 103,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "PERT estimates and CPM comparison; limited arithmetic",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 104,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Method study, SREDIM, process charts and time study",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 105,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Wage incentives, job evaluation and motivation concepts",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 106,
+      "moduleId": "industrial_management",
+      "moduleName": "Industrial Management",
+      "shortModule": "Industrial Management",
+      "topic": "Plant layout, material flow and line balancing",
+      "priority": "Supporting",
+      "pdf": "Industrial Management.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 107,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Chip formation, Merchant force circle and machining diagnosis",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 108,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Cutting-tool materials by work material and operation",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 109,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Cutting fluids: select by metal and operation",
+      "priority": "High-yield",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 110,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Tool-wear patterns and surface-defect troubleshooting",
+      "priority": "High-yield",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 111,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Tool-life concepts: recognition only; skip Taylor drills",
+      "priority": "Deprioritize",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 112,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "ASA tool-signature angles: recognition only; deprioritize",
+      "priority": "Deprioritize",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 113,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Centre lathe construction, turning and operations",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 114,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Taper turning and thread cutting: method selection",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 115,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Capstan/turret and automatic lathes: use cases",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 116,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Shaper, planer and slotter: motions and job selection",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 117,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Milling cutters, operations and up/down milling traps",
+      "priority": "High-yield",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 118,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Drilling, reaming, boring and tapping: operation differences",
+      "priority": "High-yield",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 119,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Broaching operations and tool-selection concepts",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 120,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Gear manufacture and finishing; no gear-train theory",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 121,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "NC/CNC fundamentals and machine-tool features",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 122,
+      "moduleId": "machining",
+      "moduleName": "Machining",
+      "shortModule": "Machining",
+      "topic": "Cutting-condition concepts and process selection by job",
+      "priority": "Supporting",
+      "pdf": "Machining.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 123,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Metrology fundamentals, accuracy, precision and error classification",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 124,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Calibration, traceability and standards hierarchy",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 125,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Linear measurement instruments and selection",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 126,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Slip gauges: grades, wringing, build-up and care",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 127,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Surface plates, V-blocks, angle plates and datum setup",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 128,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Limits, tolerances and fits: interpretation and selection",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 129,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Limit gauges, Taylor principle and gauge-use traps",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 130,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Mechanical comparators and magnification principles",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 131,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Optical comparators and profile inspection",
+      "priority": "High-yield",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 132,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Electrical comparators and LVDT principle/application",
+      "priority": "High-yield",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 133,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Pneumatic comparators and selection limits",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 134,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Interferometry, optical flats and fringe interpretation",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 135,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Straightness, flatness, squareness and alignment inspection",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 136,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Angular measurement, sine instruments and angle gauges",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 137,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "Thread/gear inspection, surface measurement and QC tools",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 138,
+      "moduleId": "metrology",
+      "moduleName": "Metrology",
+      "shortModule": "Metrology",
+      "topic": "SQC charts, process capability and acceptance sampling",
+      "priority": "Supporting",
+      "pdf": "Metrology.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 139,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Stress, strain, Hooke law, yield and factor-of-safety concepts",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 140,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Axial deformation of uniform, stepped and tapered bars",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 141,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Composite bars and thermal stress/strain",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 142,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Elastic constants and their relationships",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 143,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Volumetric strain under combined stress",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 144,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Strain energy in axial, shear, bending and torsion loading",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 145,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Beam types, loads, support reactions and sign conventions",
+      "priority": "Core anchor",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 146,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "SFD/BMD shapes, maxima and load-to-diagram reasoning",
+      "priority": "Core anchor",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 147,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Point of contraflexure and beam failure scenarios",
+      "priority": "Core anchor",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 148,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Flexure equation, section modulus and bending-stress distribution",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 149,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Beam shear stress and distribution across sections",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 150,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Shaft torsion, torque, shear stress and angle of twist",
+      "priority": "Core anchor",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 151,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Springs: basic stress/deflection concepts within SOM scope",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 152,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Thin cylinders and spheres: stress and deformation concepts",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 153,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Columns: Euler/Rankine buckling assumptions and behavior",
+      "priority": "Supporting",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    },
+    {
+      "id": 154,
+      "moduleId": "strength_of_materials",
+      "moduleName": "Strength of Materials",
+      "shortModule": "Strength of Materials",
+      "topic": "Unit traps: \u00b0C/K, cm/mm, \u00b5m/mm and m\u2074/mm\u2074",
+      "priority": "High-yield",
+      "pdf": "Strength of Materials.pdf",
+      "status": "Not Started",
+      "firstPass": "",
+      "notes": ""
+    }
+  ],
+  "mocks": [
+    {
+      "week": 1,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 2,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 3,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 4,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 5,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 6,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 7,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    },
+    {
+      "week": 8,
+      "paper": "150 Q / 120 min",
+      "score": "",
+      "gaScore": "",
+      "techScore": "",
+      "attempted": "",
+      "incorrect": "",
+      "protocol": "",
+      "errorPattern": "",
+      "drill": "",
+      "status": "Not Started"
+    }
+  ],
+  "protocol": [
+    {
+      "window": "0-30 min",
+      "action": "GA sweep"
+    },
+    {
+      "window": "30-82 min",
+      "action": "Technical conceptual sweep: about 87 non-numerical questions"
+    },
+    {
+      "window": "82-105 min",
+      "action": "About 13 numericals; use virtual calculator and unit checks"
+    },
+    {
+      "window": "105-120 min",
+      "action": "Unit audit and expected-value review; attempt 50:50s, skip pure guesses"
+    },
+    {
+      "window": "Scoring and traps",
+      "action": "Use +1 / -1/3. Track negative stems and reversed-polarity pairs."
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "Strict exclusion",
+      "topic": "Theory of Machines: cams, governors, flywheels, gear trains, balancing",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Strict exclusion",
+      "topic": "Mechanical vibrations",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Strict exclusion",
+      "topic": "Machine design: bolts, rivets, clutches, brakes, bearings",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Strict exclusion",
+      "topic": "Foundry, casting, forging and rolling",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Strict exclusion",
+      "topic": "Hydraulic turbines: Pelton, Francis and Kaplan",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Strict exclusion",
+      "topic": "Mollier charts and steam-table numericals",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Strict exclusion",
+      "topic": "Linear programming and Simplex",
+      "treatment": "Do not schedule",
+      "reason": "Zero-yield set from supplied audit rules"
+    },
+    {
+      "category": "Deprioritize",
+      "topic": "Iron-carbon phase trivia",
+      "treatment": "Brief recognition only",
+      "reason": "Fading 2019-era cluster"
+    },
+    {
+      "category": "Deprioritize",
+      "topic": "ASA tool-signature angles",
+      "treatment": "Brief recognition only",
+      "reason": "Fading 2019-era cluster"
+    },
+    {
+      "category": "Deprioritize",
+      "topic": "Taylor tool-life drills",
+      "treatment": "Brief recognition only",
+      "reason": "Fading 2019-era cluster"
+    }
+  ]
+};
+    const STORAGE_KEY = "rrb_je_cbt2_tracker_v1";
+
+    function buildDefaultDailyLog(startDateStr, days) {
+      const rows = [];
+      const base = new Date(startDateStr + "T00:00:00");
+      for (let i = 0; i < days; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        rows.push({
+          day: i + 1,
+          date: d.toISOString().slice(0, 10),
+          gaActual: "",
+          techActual: "",
+          techFocus: "",
+          gaFocus: "",
+          recallDue: "",
+          status: "Planned"
+        });
+      }
+      return rows;
+    }
+
+    function cloneDefaultState() {
+      const copy = JSON.parse(JSON.stringify(INITIAL_DATA));
+      copy.dailyLog = buildDefaultDailyLog(copy.plan.startDate, copy.plan.days);
+      return copy;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.topics) && Array.isArray(parsed.dailyLog)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return cloneDefaultState();
+    }
+
+    let state = loadState();
+    let activeTab = "dashboard";
+    let editingTopicId = null;
+    let editingDayIdx = null;
+    let editingMockIdx = null;
+    let chartInstance = null;
+    let resetConfirmPending = false;
+    let activeStudyView = "strategy";
+    let activeStudyNoteId = null;
+    let studyMcqQuestions = [];
+    let studyMcqAnswers = {};
+    let studyMcqChecked = false;
+    let studyMcqLoadedCode = "";
+    let pyqPage = 0;
+    let pyqTestState = null;
+    let pyqTestTimer = null;
+    let lastPyqResultView = null;
+    const PYQ_PAGE_SIZE = 20;
+    state.studyNotes = state.studyNotes || {};
+    state.pyqMarks = state.pyqMarks || {};
+    state.pyqTestAttempts = Array.isArray(state.pyqTestAttempts) ? state.pyqTestAttempts : [];
+    state.mockQuestionBank = Array.isArray(state.mockQuestionBank) ? state.mockQuestionBank : [];
+    state.mockQuestionCounters = state.mockQuestionCounters && typeof state.mockQuestionCounters === "object" ? state.mockQuestionCounters : {};
+    state.mockSelectedIds = Array.isArray(state.mockSelectedIds) ? state.mockSelectedIds : [];
+    state.mockAttempts = Array.isArray(state.mockAttempts) ? state.mockAttempts : [];
+
+    function applyTheme(theme){localStorage.setItem("syllabusTheme",theme);document.documentElement.dataset.theme=theme;}
+    applyTheme(localStorage.getItem("syllabusTheme")||"light");
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyStrategicWeights() {
+      (window.STUDY_CONTENT?.subjects || []).forEach(subject => {
+        const module = state.modules.find(item => item.id === subject.id);
+        if (module) module.share = subject.strategy.share / 100;
+      });
+      saveState();
+    }
+    applyStrategicWeights();
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function addDays(dateStr, offset) {
+      if (!dateStr) return "—";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return "—";
+      d.setDate(d.getDate() + offset);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function statusBadgeClass(status) {
+      const map = {
+        "Not Started": "bg-slate-100 text-slate-600",
+        "In Progress": "bg-blue-100 text-blue-700",
+        "Review Due": "bg-amber-100 text-amber-800",
+        "Mastered": "bg-emerald-100 text-emerald-800",
+        "Planned": "bg-slate-100 text-slate-600",
+        "Done": "bg-emerald-100 text-emerald-800",
+        "Partial": "bg-amber-100 text-amber-800",
+        "Skipped": "bg-rose-100 text-rose-700",
+        "Reviewed": "bg-emerald-100 text-emerald-800"
+      };
+      return map[status] || "bg-slate-100 text-slate-600";
+    }
+
+    function priorityBadgeClass(prio) {
+      const map = {
+        "Core anchor": "bg-rose-100 text-rose-800",
+        "High-yield": "bg-orange-100 text-orange-800",
+        "Supporting": "bg-sky-100 text-sky-800",
+        "Deprioritize": "bg-slate-100 text-slate-500"
+      };
+      return map[prio] || "bg-slate-100 text-slate-600";
+    }
+
+    function computeMetrics() {
+      const totalHours = state.plan.days * state.plan.hoursPerDay;
+      const gaHours = totalHours * state.plan.gaShare;
+      const techHours = totalHours * (1 - state.plan.gaShare);
+      let masteredTotal = 0;
+      let weightedCompletion = 0;
+
+      const modStats = state.modules.map(m => {
+        const mTopics = state.topics.filter(t => t.moduleId === m.id);
+        const mMastered = mTopics.filter(t => t.status === "Mastered").length;
+        const mInProgress = mTopics.filter(t => t.status === "In Progress").length;
+        const mReview = mTopics.filter(t => t.status === "Review Due").length;
+        const pct = mTopics.length ? (mMastered / mTopics.length) : 0;
+        masteredTotal += mMastered;
+        weightedCompletion += m.share * pct;
+        const budgetHrs = techHours * m.share;
+
+        let derivedStatus = "Not Started";
+        if (mMastered === mTopics.length && mTopics.length > 0) derivedStatus = "Mastered";
+        else if (mReview > 0) derivedStatus = "Review Due";
+        else if (mInProgress > 0 || mMastered > 0 || m.status === "In Progress") derivedStatus = "In Progress";
+
+        return {
+          ...m,
+          totalTopics: mTopics.length,
+          mastered: mMastered,
+          inProgress: mInProgress,
+          reviewDue: mReview,
+          pct,
+          budgetHrs,
+          derivedStatus
+        };
+      });
+
+      return {
+        totalHours,
+        gaHours,
+        techHours,
+        masteredTotal,
+        totalTopics: state.topics.length,
+        weightedPct: weightedCompletion * 100,
+        modStats
+      };
+    }
+
+    function renderDashboard() {
+      const metrics = computeMetrics();
+      document.getElementById("headerSubtitle").textContent = `${state.plan.days}d Plan • ${metrics.totalTopics} Topics`;
+      document.getElementById("headerProgressBadge").textContent = `${metrics.weightedPct.toFixed(1)}%`;
+
+      document.getElementById("kpiCompletion").textContent = `${metrics.weightedPct.toFixed(1)}%`;
+      document.getElementById("kpiCompletionSub").textContent = `Weighted across ${metrics.totalTopics} topics`;
+      document.getElementById("kpiMastered").textContent = `${metrics.masteredTotal}`;
+      document.getElementById("kpiMasteredSub").textContent = `of ${metrics.totalTopics} total topics`;
+      document.getElementById("kpiBudget").textContent = `${metrics.totalHours.toFixed(0)}h`;
+      document.getElementById("kpiBudgetSub").textContent = `GA: ${metrics.gaHours.toFixed(0)}h | Tech: ${metrics.techHours.toFixed(0)}h`;
+      document.getElementById("kpiDays").textContent = `${state.plan.days}d`;
+      document.getElementById("kpiDaysSub").textContent = `Target: ${state.plan.targetDate}`;
+      document.getElementById("dashFocusText").textContent = state.plan.currentFocus;
+
+      // Render Module Cards
+      const grid = document.getElementById("moduleCardsGrid");
+      grid.innerHTML = metrics.modStats.map(m => `
+        <div class="tap-card bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 cursor-pointer hover:border-slate-300" data-open-module="${m.id}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${m.color}"></span>
+              <h3 class="text-sm font-bold text-slate-900 truncate">${m.name}</h3>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeClass(m.derivedStatus)}">${m.derivedStatus}</span>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-600">
+            <span><strong>${m.mastered}</strong>/${m.totalTopics} mastered</span>
+            <span><strong>${m.budgetHrs.toFixed(1)}h</strong> (${(m.share * 100).toFixed(1)}%)</span>
+          </div>
+          <div class="mt-2 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300" style="width:${(m.pct * 100).toFixed(1)}%; background:${m.color}"></div>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-open-module]").forEach(card => {
+        card.addEventListener("click", () => {
+          document.getElementById("filterModule").value = card.getAttribute("data-open-module");
+          switchTab("syllabus");
+        });
+      });
+
+      // Render Chart
+      const ctx = document.getElementById("moduleChart");
+      if (ctx && typeof Chart !== "undefined") {
+        if (chartInstance) chartInstance.destroy();
+        const darkChart = document.documentElement.dataset.theme === "dark";
+        const axisText = darkChart ? "#c4d0df" : "#475569";
+        const axisGrid = darkChart ? "#29384d" : "#F1F5F9";
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: metrics.modStats.map(m => m.shortName),
+            datasets: [
+              {
+                label: "Budget Hours",
+                data: metrics.modStats.map(m => Number(m.budgetHrs.toFixed(1))),
+                backgroundColor: metrics.modStats.map(m => m.color + "CC"),
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { backgroundColor: darkChart ? "#0b1525" : "#0f172a", titleColor: "#f8fafc", bodyColor: "#e2e8f0", borderColor: darkChart ? "#3a4b63" : "#334155", borderWidth: 1 }
+            },
+            scales: {
+              x: { beginAtZero: true, grid: { color: axisGrid }, ticks: { color: axisText, font: { size: 10 } } },
+              y: { grid: { display: false }, ticks: { color: axisText, font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function populateModuleFilter() {
+      const sel = document.getElementById("filterModule");
+      sel.innerHTML = '<option value="all">All Modules</option>' +
+        state.modules.map(m => `<option value="${m.id}">${m.shortName}</option>`).join("");
+    }
+
+    function renderSyllabus() {
+      const q = document.getElementById("syllabusSearch").value.trim().toLowerCase();
+      const modF = document.getElementById("filterModule").value;
+      const prioF = document.getElementById("filterPriority").value;
+      const statF = document.getElementById("filterStatus").value;
+
+      const filtered = state.topics.filter(t => {
+        if (modF !== "all" && t.moduleId !== modF) return false;
+        if (prioF !== "all" && t.priority !== prioF) return false;
+        if (statF !== "all" && t.status !== statF) return false;
+        if (q && !(t.topic.toLowerCase().includes(q) || t.moduleName.toLowerCase().includes(q) || (t.notes || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById("syllabusCountBar").querySelector("span").textContent = `Showing ${filtered.length} of ${state.topics.length} topics`;
+
+      const list = document.getElementById("topicsList");
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">No topics match these filters.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => {
+        const mod = state.modules.find(m => m.id === t.moduleId);
+        const color = mod ? mod.color : "#1B2A4A";
+        const d1 = addDays(t.firstPass, 1);
+        const d7 = addDays(t.firstPass, 7);
+        return `
+          <div class="tap-card bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 cursor-pointer" data-topic-id="${t.id}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-white" style="background:${color}">${t.shortModule}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${priorityBadgeClass(t.priority)}">${t.priority}</span>
+              </div>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusBadgeClass(t.status)}">${t.status}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900 mt-2 leading-snug">${t.topic}</p>
+            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+              <span>${t.firstPass ? `1st: ${t.firstPass} • D+1: ${d1} • D+7: ${d7}` : "Tap to log First Pass & Status"}</span>
+              ${t.notes ? '<span class="text-blue-600 font-semibold">Has note</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-topic-id]").forEach(el => {
+        el.addEventListener("click", () => openTopicModal(Number(el.getAttribute("data-topic-id"))));
+      });
+    }
+
+    function openTopicModal(id) {
+      const t = state.topics.find(x => x.id === id);
+      if (!t) return;
+      editingTopicId = id;
+      document.getElementById("mtModule").textContent = t.moduleName;
+      document.getElementById("mtTitle").textContent = t.topic;
+      document.getElementById("mtTitle").onclick=()=>{const n=prompt("Edit topic name",t.topic);if(n&&n.trim()){t.topic=n.trim();saveState();document.getElementById("mtTitle").textContent=t.topic;renderSyllabus();renderDashboard()}};
+      document.getElementById("mtStatus").value = t.status;
+      document.getElementById("mtFirstPass").value = t.firstPass || "";
+      document.getElementById("mtNotes").value = t.notes || "";
+      updateSpacedPreview();
+      document.getElementById("modalTopic").classList.remove("hidden");
+    }
+
+    function updateSpacedPreview() {
+      const fp = document.getElementById("mtFirstPass").value;
+      const box = document.getElementById("mtSpacedPreview");
+      const offsets = [1, 3, 7, 14];
+      box.innerHTML = offsets.map(d => `
+        <div>
+          <div class="font-bold text-slate-700">D+${d}</div>
+          <div class="text-[10px]">${fp ? addDays(fp, d).slice(5) : "—"}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDailyLog() {
+      const f = document.getElementById("filterDailyStatus").value;
+      const gaPlan = (state.plan.hoursPerDay * state.plan.gaShare).toFixed(1);
+      const techPlan = (state.plan.hoursPerDay * (1 - state.plan.gaShare)).toFixed(1);
+
+      const doneCount = state.dailyLog.filter(d => d.status === "Done").length;
+      const gaTot = state.dailyLog.reduce((s, d) => s + (parseFloat(d.gaActual) || 0), 0);
+      const techTot = state.dailyLog.reduce((s, d) => s + (parseFloat(d.techActual) || 0), 0);
+
+      document.getElementById("dlSummaryDays").textContent = `${doneCount} / ${state.dailyLog.length}`;
+      document.getElementById("dlSummaryGA").textContent = `${gaTot.toFixed(1)}h`;
+      document.getElementById("dlSummaryTech").textContent = `${techTot.toFixed(1)}h`;
+
+      const filtered = state.dailyLog.filter(d => f === "all" || d.status === f);
+      const list = document.getElementById("dailyLogList");
+      list.innerHTML = filtered.map(d => `
+        <div class="tap-card bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 cursor-pointer flex items-center justify-between gap-3" data-day-idx="${d.day - 1}">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-[#1B2A4A]">Day ${d.day}</span>
+              <span class="text-xs text-slate-500">${d.date}</span>
+            </div>
+            <div class="text-xs text-slate-600 mt-1 truncate">
+              Plan: ${gaPlan}h GA + ${techPlan}h Tech ${d.techFocus ? `• ${d.techFocus}` : ""}
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusBadgeClass(d.status)}">${d.status}</span>
+            <div class="text-[11px] text-slate-500 mt-1">${(d.gaActual || d.techActual) ? `${d.gaActual || 0}h / ${d.techActual || 0}h` : "Tap to log"}</div>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-day-idx]").forEach(el => {
+        el.addEventListener("click", () => openDailyModal(Number(el.getAttribute("data-day-idx"))));
+      });
+    }
+
+    function openDailyModal(idx) {
+      const d = state.dailyLog[idx];
+      if (!d) return;
+      editingDayIdx = idx;
+      document.getElementById("mdTitle").textContent = `Day ${d.day} (${d.date})`;
+      document.getElementById("mdGaActual").value = d.gaActual;
+      document.getElementById("mdTechActual").value = d.techActual;
+      document.getElementById("mdStatus").value = d.status;
+      document.getElementById("mdTechFocus").value = d.techFocus;
+      document.getElementById("mdGaFocus").value = d.gaFocus;
+      document.getElementById("mdRecall").value = d.recallDue;
+      document.getElementById("modalDaily").classList.remove("hidden");
+    }
+
+    function renderMocksAndRules() {
+      const list = document.getElementById("mocksList");
+      list.innerHTML = state.mocks.map((m, idx) => {
+        const mockDate = addDays(state.plan.startDate, 2 + 7 * idx);
+        return `
+          <div class="tap-card bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 cursor-pointer" data-mock-idx="${idx}">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-extrabold text-violet-700">Week ${m.week}</span>
+                <span class="text-xs text-slate-500 ml-2">${mockDate} • ${m.paper}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusBadgeClass(m.status)}">${m.status}</span>
+            </div>
+            <div class="mt-2 text-xs text-slate-600 flex items-center justify-between">
+              <span>${m.score !== "" ? `Score: <strong>${m.score}</strong> (GA: ${m.gaScore || 0}, Tech: ${m.techScore || 0})` : "Tap to log mock score & errors"}</span>
+              ${m.errorPattern ? `<span class="text-rose-600 font-semibold truncate max-w-[140px]">${m.errorPattern}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-mock-idx]").forEach(el => {
+        el.addEventListener("click", () => openMockModal(Number(el.getAttribute("data-mock-idx"))));
+      });
+
+      document.getElementById("protocolList").innerHTML = state.protocol.map(p => `
+        <div class="flex items-start gap-2.5 text-xs p-2 rounded-xl bg-violet-50/70">
+          <span class="font-bold text-violet-800 shrink-0 w-24">${p.window}</span>
+          <span class="text-slate-700">${p.action}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("exclusionsList").innerHTML = state.exclusions.map(e => `
+        <div class="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900">${e.topic}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold ${e.category === 'Strict exclusion' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${e.category}</span>
+          </div>
+          <div class="text-slate-500 mt-1">${e.treatment} — ${e.reason}</div>
+        </div>
+      `).join("");
+    }
+
+    function openMockModal(idx) {
+      const m = state.mocks[idx];
+      if (!m) return;
+      editingMockIdx = idx;
+      document.getElementById("mmTitle").textContent = `Week ${m.week} Mock (${m.paper})`;
+      document.getElementById("mmScore").value = m.score;
+      document.getElementById("mmGa").value = m.gaScore;
+      document.getElementById("mmTech").value = m.techScore;
+      document.getElementById("mmAttempted").value = m.attempted;
+      document.getElementById("mmIncorrect").value = m.incorrect;
+      document.getElementById("mmStatus").value = m.status;
+      document.getElementById("mmError").value = m.errorPattern;
+      document.getElementById("mmDrill").value = m.drill;
+      document.getElementById("modalMock").classList.remove("hidden");
+    }
+
+    function escapeStudyText(value) {
+      return String(value ?? "").replace(/[&<>\"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;", "'":"&#39;"}[ch]));
+    }
+
+    function getStudySubjects() { return window.STUDY_CONTENT?.subjects || []; }
+    function getStudyQuestions() { return window.STUDY_CONTENT?.questions || []; }
+    function studySubject(id) { return getStudySubjects().find(item => item.id === id); }
+    function studySubjectTitle(id) { return studySubject(id)?.title || "Mechanical & Allied"; }
+
+    function initStudyControls() {
+      const subjects = getStudySubjects();
+      document.getElementById("notesSubject").innerHTML = '<option value="all">All subjects</option>' + subjects.map(s => `<option value="${s.id}">${escapeStudyText(s.title)}</option>`).join("");
+      document.getElementById("pyqModuleFilter").innerHTML = '<option value="all">All modules</option>' + subjects.map(s => `<option value="${s.id}">${escapeStudyText(s.title)}</option>`).join("");
+      const papers = [...new Set(getStudyQuestions().map(q => q.paper))].sort();
+      document.getElementById("pyqPaperFilter").innerHTML = '<option value="all">All papers</option>' + papers.map(p => `<option value="${p}">${p.replace("_", " ")}</option>`).join("");
+      initStudyMcqControls();
+    }
+
+    function studyMcqRowsForModule(prefix) {
+      const index = Number(prefix.slice(2)) - 1;
+      const subject = getStudySubjects()[index];
+      if (!subject) return [];
+      const local = Array.isArray(state.mockQuestionBank) ? state.mockQuestionBank : [];
+      const sameUploadCategory = q => q.upload_category && q.upload_category.toLowerCase() === subject.title.toLowerCase();
+      return local.filter(q => sameUploadCategory(q) || String(q.code || "").startsWith(prefix));
+    }
+    function populateStudyMcqModules() {
+      const select = document.getElementById("studyMcqModule");
+      const old = select.value;
+      const options = getStudySubjects().map((subject, index) => {
+        const prefix = `52${String(index + 1).padStart(2, "0")}`;
+        const count = studyMcqRowsForModule(prefix).length;
+        return `<option value="${prefix}">${escapeStudyText(subject.title)} (${count})</option>`;
+      });
+      select.innerHTML = '<option value="">Choose module</option>' + options.join("");
+      if ([...select.options].some(option => option.value === old)) select.value = old;
+    }
+    function clearStudyMcqLoad() {
+      studyMcqQuestions = [];
+      studyMcqAnswers = {};
+      studyMcqChecked = false;
+      studyMcqLoadedCode = "";
+      document.getElementById("studyMcqResult").classList.add("hidden");
+      document.getElementById("studyMcqCheck").disabled = true;
+      renderStudyMcqQuestions();
+    }
+    function populateStudyMcqSubtopics() {
+      const moduleSelect = document.getElementById("studyMcqModule");
+      const subtopicSelect = document.getElementById("studyMcqSubtopic");
+      const previousCode = subtopicSelect.value || studyMcqLoadedCode;
+      const prefix = moduleSelect.value;
+      const rows = prefix ? studyMcqRowsForModule(prefix) : [];
+      const groups = new Map();
+      rows.forEach(q => {
+        if (!q.code) return;
+        if (!groups.has(q.code)) groups.set(q.code, { label:q.subtopic || q.topic || "General / Mixed", count:0 });
+        groups.get(q.code).count++;
+      });
+      const codes = [...groups.keys()].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+      subtopicSelect.innerHTML = codes.length ? '<option value="">Choose subtopic</option>' + codes.map(code => `<option value="${escapeStudyText(code)}">${escapeStudyText(groups.get(code).label)} · ${code} · ${groups.get(code).count} Q</option>`).join("") : '<option value="">No saved questions in this module</option>';
+      if ([...subtopicSelect.options].some(option => option.value === previousCode)) subtopicSelect.value = previousCode;
+      subtopicSelect.disabled = codes.length === 0;
+      document.getElementById("studyMcqCode").textContent = subtopicSelect.value ? `Blueprint ID ${subtopicSelect.value}` : prefix ? `Module ID range ${prefix}xx · select a saved subtopic` : "Select a topic and subtopic";
+      document.getElementById("studyMcqCount").textContent = codes.length ? `${rows.length} question${rows.length === 1 ? "" : "s"} saved under this module.` : "Questions imported from YAML will appear here by ID.";
+      document.getElementById("studyMcqLoad").disabled = !subtopicSelect.value;
+    }
+    function renderStudyMcqQuestions() {
+      const list = document.getElementById("studyMcqList");
+      const empty = document.getElementById("studyMcqEmpty");
+      const checkButton = document.getElementById("studyMcqCheck");
+      const hasQuestions = studyMcqQuestions.length > 0;
+      empty.classList.toggle("hidden", hasQuestions);
+      checkButton.disabled = !hasQuestions || studyMcqChecked;
+      if (!hasQuestions) { list.innerHTML = ""; return; }
+      document.getElementById("studyMcqCode").textContent = `Loaded by blueprint ID ${studyMcqLoadedCode}`;
+      document.getElementById("studyMcqCount").textContent = `${studyMcqQuestions.length} MCQs · ${Object.keys(studyMcqAnswers).length} answered`;
+      list.innerHTML = studyMcqQuestions.map((q,index) => {
+        const chosen = studyMcqAnswers[q.number];
+        const correct = studyMcqChecked && chosen === q.answer;
+        const wrong = studyMcqChecked && chosen && chosen !== q.answer;
+        const border = studyMcqChecked ? (correct ? "border-emerald-300" : wrong ? "border-rose-300" : "border-amber-200") : "border-slate-200";
+        const options = q.options.map((option, optionIndex) => {
+          const letter = "ABCD"[optionIndex];
+          const isKey = studyMcqChecked && letter === q.answer;
+          const isWrongChoice = studyMcqChecked && letter === chosen && chosen !== q.answer;
+          return `<label class="flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed ${isKey ? "border-emerald-300 bg-emerald-50 text-emerald-900" : isWrongChoice ? "border-rose-300 bg-rose-50 text-rose-900" : "border-slate-200 bg-slate-50 text-slate-700"}"><input type="radio" name="study-mcq-${escapeStudyText(q.number)}" value="${letter}" data-study-mcq-answer="${escapeStudyText(q.number)}" ${chosen === letter ? "checked" : ""} ${studyMcqChecked ? "disabled" : ""} class="mt-0.5 accent-violet-600"/><span><strong>${letter}.</strong> ${escapeStudyText(option)}</span></label>`;
+        }).join("");
+        const feedback = studyMcqChecked ? `<div class="mt-2 rounded-xl ${correct ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-950"} p-2.5 text-[10px]"><strong>${correct ? `Correct · +${q.marks || 1}` : chosen ? `Incorrect · −${q.negative_marks ?? 0.333}` : "Not answered"} · Key ${escapeStudyText(q.answer)}</strong>${q.explanation ? `<p class="mt-1 leading-relaxed">${escapeStudyText(q.explanation)}</p>` : ""}</div>` : "";
+        return `<article class="rounded-2xl border ${border} bg-white p-3.5 shadow-sm"><div class="flex flex-wrap items-center gap-1.5"><span class="rounded-md bg-violet-50 px-2 py-1 text-[10px] font-extrabold text-violet-800">${escapeStudyText(q.number)}</span><span class="text-[9px] font-bold text-slate-500">${escapeStudyText(q.topic)} · ${escapeStudyText(q.subtopic)}</span><span class="ml-auto text-[9px] text-slate-400">Q${index+1}</span></div><p class="mt-2 mb-2.5 text-xs font-semibold leading-relaxed text-slate-900 whitespace-pre-wrap">${escapeStudyText(q.question)}</p><div class="space-y-1.5">${options}</div>${feedback}</article>`;
+      }).join("");
+    }
+    function loadStudyMcqCode() {
+      const code = document.getElementById("studyMcqSubtopic").value;
+      if (!code) return;
+      studyMcqQuestions = (state.mockQuestionBank || []).filter(q => String(q.code) === code);
+      studyMcqAnswers = {};
+      studyMcqChecked = false;
+      studyMcqLoadedCode = code;
+      document.getElementById("studyMcqResult").classList.add("hidden");
+      renderStudyMcqQuestions();
+    }
+    function checkStudyMcqAnswers() {
+      if (!studyMcqQuestions.length) return;
+      studyMcqChecked = true;
+      let correct = 0, wrong = 0, blank = 0, score = 0, max = 0;
+      studyMcqQuestions.forEach(q => {
+        const marks = Number(q.marks || 1), penalty = Number(q.negative_marks ?? 0.333);
+        max += marks;
+        if (!studyMcqAnswers[q.number]) blank++;
+        else if (studyMcqAnswers[q.number] === q.answer) { correct++; score += marks; }
+        else { wrong++; score -= penalty; }
+      });
+      const result = document.getElementById("studyMcqResult");
+      result.className = "rounded-xl bg-violet-50 border border-violet-200 p-3 text-xs text-violet-950";
+      result.textContent = `Score ${score.toFixed(2)} / ${max.toFixed(2)} · ${correct} correct · ${wrong} incorrect · ${blank} unanswered`;
+      result.classList.remove("hidden");
+      renderStudyMcqQuestions();
+    }
+    function initStudyMcqControls() {
+      populateStudyMcqModules();
+      populateStudyMcqSubtopics();
+      document.getElementById("studyMcqModule").addEventListener("change", () => { clearStudyMcqLoad(); populateStudyMcqSubtopics(); });
+      document.getElementById("studyMcqSubtopic").addEventListener("change", () => { clearStudyMcqLoad(); const code=document.getElementById("studyMcqSubtopic").value; document.getElementById("studyMcqCode").textContent=code ? `Blueprint ID ${code}` : "Select a subtopic"; document.getElementById("studyMcqLoad").disabled=!code; });
+      document.getElementById("studyMcqLoad").addEventListener("click", loadStudyMcqCode);
+      document.getElementById("studyMcqCheck").addEventListener("click", checkStudyMcqAnswers);
+      document.getElementById("studyMcqList").addEventListener("change", event => {
+        const input = event.target.closest("[data-study-mcq-answer]");
+        if (!input) return;
+        studyMcqAnswers[input.dataset.studyMcqAnswer] = input.value;
+        document.getElementById("studyMcqCheck").disabled = false;
+        document.getElementById("studyMcqCount").textContent = `${studyMcqQuestions.length} MCQs · ${Object.keys(studyMcqAnswers).length} answered`;
+      });
+      document.getElementById("studyMcqOpenMocks").addEventListener("click", () => switchTab("mocks"));
+    }
+    function renderStudyMcq() {
+      populateStudyMcqModules();
+      populateStudyMcqSubtopics();
+      renderStudyMcqQuestions();
+    }
+
+    function renderStrategyPanel() {
+      const meta = window.STUDY_CONTENT?.meta || {};
+      const strategy = getStudySubjects().map(s => ({...s.strategy, id:s.id, title:s.title}));
+      const stats = [
+        ["500", "technical PYQs", "Across five papers"],
+        ["10", "syllabus modules", "Near-even distribution"],
+        ["9.8%", "numerical questions", "49 of 500 in the audit"],
+        ["56%", "concept + applied", "July 2026 paper"],
+      ];
+      document.getElementById("studyStrategyStats").innerHTML = stats.map(([value,label,sub]) => `
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">${label}</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${value}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${sub}</div>
+        </div>`).join("");
+      const insights = [
+        ["A balanced paper", "Core engineering sciences account for 51.2% of the technical corpus; applied workshop, inspection, and management modules account for 48.8%. Keep both groups in the plan."],
+        ["Question style is changing", "The report tracks recall falling from 84% in 2019 to 44% in July 2026, while conceptual and applied stems reach 56%. Practise decisions and comparisons alongside definitions."],
+      ];
+      document.getElementById("studyStrategyInsights").innerHTML = insights.map(([title,body],i) => `
+        <div class="rounded-2xl p-3.5 border ${i ? 'border-violet-200 bg-violet-50' : 'border-blue-200 bg-blue-50'}">
+          <div class="text-xs font-extrabold ${i ? 'text-violet-900' : 'text-blue-900'}">${title}</div>
+          <p class="text-[11px] leading-relaxed text-slate-700 mt-1">${body}</p>
+        </div>`).join("");
+      document.getElementById("studyStrategyModules").innerHTML = strategy.map(s => {
+        const focus = (s.focus || []).map(line => `<li>${escapeStudyText(line)}</li>`).join("");
+        return `<article class="rounded-xl border border-slate-200 p-3 bg-slate-50/70">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs font-extrabold text-slate-900">${escapeStudyText(s.title)}</div>
+            <div class="shrink-0 text-right"><span class="text-xs font-extrabold text-blue-800">${s.questions} Q</span><span class="block text-[10px] text-slate-500">${s.share.toFixed(1)}%</span></div>
+          </div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[10px] text-slate-500"><span>5-paper CV: ${escapeStudyText(s.cv)}</span><span>Momentum: ${escapeStudyText(s.momentum)} Q/paper</span></div>
+          <ul class="list-disc pl-4 mt-2 space-y-1 text-[10px] leading-relaxed text-slate-700">${focus}</ul>
+          <button type="button" data-open-subject="${s.id}" class="mt-2 text-[10px] font-bold text-blue-700 hover:underline">Open this subject's notes</button>
+        </article>`;
+      }).join("");
+      document.getElementById("studyStrategyModules").querySelectorAll("[data-open-subject]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("notesSubject").value = btn.dataset.openSubject;
+          setStudyView("notes");
+          switchTab("study");
+        });
+      });
+    }
+
+    function renderStudyNotes() {
+      const subjectFilter = document.getElementById("notesSubject").value || "all";
+      const query = document.getElementById("notesSearch").value.trim().toLowerCase();
+      const subjects = getStudySubjects().filter(s => subjectFilter === "all" || s.id === subjectFilter);
+      const pages = subjects.flatMap(s => (s.pages || []).map(page => ({...page, subjectId:s.id, subjectTitle:s.title, source:s.source})));
+      const filtered = pages.filter(page => !query || `${page.title} ${page.subjectTitle} ${page.html.replace(/<[^>]*>/g, " ")}`.toLowerCase().includes(query));
+      const doneCount = Object.keys(state.studyNotes).filter(key => state.studyNotes[key]).length;
+      const currentSubject = subjectFilter === "all" ? "all subjects" : studySubjectTitle(subjectFilter);
+      document.getElementById("notesSourceHint").textContent = `${currentSubject} · ${filtered.length} note sections shown · ${doneCount} sections marked reviewed. Notes are bundled from their LaTeX source.`;
+      const pageList = document.getElementById("notesPageList");
+      pageList.innerHTML = filtered.length ? filtered.map(page => `
+        <button type="button" data-open-note="${page.id}" class="w-full text-left rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 p-3 flex items-center justify-between gap-3">
+          <span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-wide text-teal-700">${escapeStudyText(page.subjectTitle)}</span><span class="block text-xs font-bold text-slate-900 mt-0.5">${escapeStudyText(page.title)}</span></span>
+          <span class="shrink-0 text-[10px] font-bold ${state.studyNotes[page.id] ? 'text-emerald-700' : 'text-blue-700'}">${state.studyNotes[page.id] ? 'Reviewed ✓' : 'Read notes →'}</span>
+        </button>`).join("") : '<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">No note sections match this search.</div>';
+      if (activeStudyNoteId && !pages.some(page => page.id === activeStudyNoteId)) activeStudyNoteId = null;
+      if (activeStudyNoteId) renderStudyNote(activeStudyNoteId);
+    }
+
+    function renderStudyNote(noteId) {
+      const subject = getStudySubjects().find(s => (s.pages || []).some(page => page.id === noteId));
+      const page = subject?.pages.find(item => item.id === noteId);
+      if (!subject || !page) return;
+      activeStudyNoteId = noteId;
+      const reader = document.getElementById("studyReader");
+      const pageIndex = subject.pages.findIndex(item => item.id === noteId);
+      const previous = subject.pages[pageIndex - 1];
+      const next = subject.pages[pageIndex + 1];
+      reader.classList.remove("hidden");
+      reader.innerHTML = `
+        <div class="border-b border-slate-200 pb-3 mb-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">${escapeStudyText(subject.title)} · Section ${pageIndex + 1} of ${subject.pages.length}</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1">${escapeStudyText(page.title)}</h3>
+          <div class="text-[10px] text-slate-500 mt-1">Source: ${escapeStudyText(subject.source)}</div>
+        </div>
+        <article class="study-note-content">${page.html}</article>
+        <footer class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-mark-note="${page.id}" class="px-4 py-2.5 rounded-xl ${state.studyNotes[page.id] ? 'bg-emerald-100 text-emerald-800' : 'bg-[#1B2A4A] text-white'} text-[11px] font-bold">${state.studyNotes[page.id] ? 'Reviewed ✓ · Undo' : 'Mark section reviewed'}</button>
+          <div class="flex flex-wrap items-center gap-2">
+            ${previous ? `<button type="button" data-note-nav="${previous.id}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">← Previous</button>` : ''}
+            ${next ? `<button type="button" data-note-nav="${next.id}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">Next section →</button>` : ''}
+          </div>
+        </footer>`;
+      window.renderStudyMath(reader);
+      reader.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function setStudyView(view) {
+      activeStudyView = view;
+      ["strategy", "notes", "mcq-test", "pyqs"].forEach(name => {
+        document.getElementById(`study-panel-${name}`).classList.toggle("hidden", name !== view);
+      });
+      document.querySelectorAll("[data-study-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.studyView === view)));
+      if (view === "strategy") renderStrategyPanel();
+      if (view === "notes") renderStudyNotes();
+      if (view === "mcq-test") renderStudyMcq();
+      if (view === "pyqs") {
+        renderPyqs();
+        showPyqView(pyqTestState ? "runner" : lastPyqResultView ? "results" : "browse");
+        if (pyqTestState) tickPyqTimer();
+      }
+    }
+
+    function getFilteredPyqs() {
+      const query = document.getElementById("pyqSearch").value.trim().toLowerCase();
+      const moduleFilter = document.getElementById("pyqModuleFilter").value;
+      const paperFilter = document.getElementById("pyqPaperFilter").value;
+      return getStudyQuestions().filter(q => {
+        if (moduleFilter !== "all" && q.moduleId !== moduleFilter) return false;
+        if (paperFilter !== "all" && q.paper !== paperFilter) return false;
+        if (query && !`${q.stem} ${q.paper} ${q.number} ${studySubjectTitle(q.moduleId)}`.toLowerCase().includes(query)) return false;
+        return true;
+      });
+    }
+
+    function renderPyqs() {
+      const rows = getFilteredPyqs();
+      const meta = window.STUDY_CONTENT?.meta || {};
+      document.getElementById("pyqAnswerKeySummary").textContent = meta.answerKeyIncluded
+        ? `${meta.answerKeyCount || 0} keyed · ${meta.answerKeyConflictCount || 0} cross-key differences flagged · ${meta.answerKeyUnanswerableCount || 0} unanswerable`
+        : `${meta.pyqCount || 500} source questions · answer keys not loaded`;
+      const totalPages = Math.max(1, Math.ceil(rows.length / PYQ_PAGE_SIZE));
+      pyqPage = Math.min(pyqPage, totalPages - 1);
+      const pageRows = rows.slice(pyqPage * PYQ_PAGE_SIZE, (pyqPage + 1) * PYQ_PAGE_SIZE);
+      const marked = Object.values(state.pyqMarks).filter(Boolean).length;
+      const reviewCount = Object.values(state.pyqMarks).filter(value => value === "review").length;
+      const answerable = rows.filter(q => /^[A-D1-4]$/.test(String(q.answer || ""))).length;
+      document.getElementById("pyqCount").textContent = `${rows.length} matching questions · ${answerable} answerable · page ${pyqPage + 1} of ${totalPages} · ${marked} self-marked (${reviewCount} to review)`;
+      document.getElementById("pyqTestSize").lastElementChild.textContent = `All filtered (${answerable})`;
+      document.getElementById("pyqList").innerHTML = pageRows.length ? pageRows.map(q => {
+        const mark = state.pyqMarks[q.id] || "";
+        const stem = escapeStudyText(q.stem).replace(/\n/g, "<br>");
+        const key = q.answer ? `<details class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-2.5"><summary class="cursor-pointer text-[10px] font-bold text-emerald-800">Show supplied answer key${q.answerKeyCaution ? " · caution" : ""}</summary><div class="mt-2 text-xs font-extrabold text-emerald-900">Key: ${escapeStudyText(q.answer)}${q.answerText ? ` · ${escapeStudyText(q.answerText)}` : ""}</div>${q.answerConflict ? `<div class="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-950"><strong>Key disagreement:</strong> the second supplied file says ${escapeStudyText(q.answerConflict.answer)}${q.answerConflict.answerText ? ` · ${escapeStudyText(q.answerConflict.answerText)}` : ""}. The first, verified file is used for scoring.</div>` : ""}</details>` : `<div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-[10px] text-amber-900"><strong>Not scored:</strong> ${escapeStudyText(q.answerNote || "No answer was supplied for this item.")}</div>`;
+        return `<article class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700 text-[10px] font-extrabold">${q.paper.replace("_", " ")} · Q${String(q.number).padStart(3,"0")}</span><span class="px-2 py-1 rounded-md bg-blue-50 text-blue-800 text-[10px] font-bold">${escapeStudyText(studySubjectTitle(q.moduleId))}</span>${q.answerConflict ? '<span class="rounded-md bg-amber-100 px-2 py-1 text-[9px] font-extrabold text-amber-900">Key disagreement</span>' : ""}</div>
+            <span class="text-[10px] font-semibold ${mark === 'solved' ? 'text-emerald-700' : mark === 'review' ? 'text-amber-700' : 'text-slate-400'}">${mark === 'solved' ? 'Self-marked: solved' : mark === 'review' ? 'Review later' : 'Not marked'}</span>
+          </div>
+          <div class="study-question text-xs text-slate-800">${stem}</div>
+          ${key}
+          <div class="flex gap-2 mt-3 pt-2 border-t border-slate-100">
+            <button type="button" data-mark-pyq="${q.id}" data-mark-value="solved" class="px-3 py-1.5 rounded-lg text-[10px] font-bold ${mark === 'solved' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">I solved it</button>
+            <button type="button" data-mark-pyq="${q.id}" data-mark-value="review" class="px-3 py-1.5 rounded-lg text-[10px] font-bold ${mark === 'review' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">Review later</button>
+          </div>
+        </article>`;
+      }).join("") : '<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">No questions match these filters.</div>';
+      document.getElementById("pyqPager").innerHTML = rows.length ? `
+        <button type="button" data-pyq-page="prev" ${pyqPage === 0 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40">← Previous</button>
+        <span class="text-[10px] text-slate-500">Showing ${pyqPage * PYQ_PAGE_SIZE + 1}–${Math.min((pyqPage + 1) * PYQ_PAGE_SIZE, rows.length)} of ${rows.length}</span>
+        <button type="button" data-pyq-page="next" ${pyqPage >= totalPages - 1 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40">Next →</button>` : "";
+      renderPyqHistory();
+    }
+
+    function renderPyqHistory() {
+      const attempts = state.pyqTestAttempts || [];
+      document.getElementById("pyqTestHistory").innerHTML = `<div class="text-[10px] font-extrabold text-slate-700 mb-2">Recent PYQ tests</div>${attempts.length ? `<div class="space-y-1.5">${attempts.slice(0,5).map(a => `<div class="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-[10px]"><span class="truncate font-semibold text-slate-700">${escapeStudyText(a.title)} · ${a.total} Q · ${new Date(a.date).toLocaleDateString()}</span><span class="shrink-0 font-extrabold text-violet-700">${Number(a.score).toFixed(2)} / ${Number(a.maxScore).toFixed(2)}</span></div>`).join("")}</div>` : '<div class="text-[10px] text-slate-400">Your completed PYQ tests will be saved here.</div>'}`;
+    }
+
+    function showPyqView(view) {
+      document.getElementById("pyqBrowseView").classList.toggle("hidden", view !== "browse");
+      document.getElementById("pyqRunner").classList.toggle("hidden", view !== "runner");
+      document.getElementById("pyqResults").classList.toggle("hidden", view !== "results");
+    }
+    function startPyqTest() {
+      const pool = getFilteredPyqs().filter(q => /^[A-D1-4]$/.test(String(q.answer || "")));
+      if (!pool.length) { showToast("No answerable PYQs match these filters"); return; }
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      const requested = document.getElementById("pyqTestSize").value;
+      const count = requested === "all" ? pool.length : Math.min(Number(requested) || 10, pool.length);
+      const duration = Math.max(1, Math.min(300, Number(document.getElementById("pyqTestDuration").value) || 30));
+      const selected = pool.slice(0, count);
+      const moduleValue = document.getElementById("pyqModuleFilter").value;
+      const paperValue = document.getElementById("pyqPaperFilter").value;
+      const scope = [paperValue !== "all" ? paperValue.replace("_", " ") : "All papers", moduleValue !== "all" ? studySubjectTitle(moduleValue) : "All modules"].join(" · ");
+      pyqTestState = { questions:selected, title:`PYQ test · ${scope} · ${count} questions`, answers:{}, flagged:new Set(), current:0, endsAt:Date.now() + duration * 60000, duration };
+      lastPyqResultView = null;
+      showPyqView("runner");
+      renderPyqRunner();
+      clearInterval(pyqTestTimer);
+      pyqTestTimer = setInterval(tickPyqTimer, 1000);
+      tickPyqTimer();
+    }
+    function tickPyqTimer() {
+      if (!pyqTestState) return;
+      const seconds = Math.max(0, Math.ceil((pyqTestState.endsAt - Date.now()) / 1000));
+      const timer = document.getElementById("pyqRunnerTimer");
+      timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2,"0")}:${String(seconds % 60).padStart(2,"0")}`;
+      timer.classList.toggle("text-rose-700", seconds <= 60);
+      if (seconds <= 0) submitPyqTest(true);
+    }
+    function renderPyqRunner() {
+      if (!pyqTestState) return;
+      const { questions, current, answers, flagged } = pyqTestState;
+      const q = questions[current];
+      const choices = /^[1-4]$/.test(String(q.answer)) ? ["1","2","3","4"] : ["A","B","C","D"];
+      document.getElementById("pyqRunnerTitle").textContent = pyqTestState.title;
+      document.getElementById("pyqRunnerProgress").textContent = `Question ${current + 1} of ${questions.length}`;
+      document.getElementById("pyqRunnerProgressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
+      document.getElementById("pyqRunnerPaper").textContent = q.paper.replace("_", " ");
+      document.getElementById("pyqRunnerModule").textContent = studySubjectTitle(q.moduleId);
+      document.getElementById("pyqRunnerId").textContent = q.id;
+      document.getElementById("pyqRunnerStem").textContent = q.stem;
+      document.getElementById("pyqRunnerOptions").innerHTML = choices.map(choice => `<button type="button" data-pyq-answer="${choice}" class="rounded-xl border px-3 py-3 text-sm font-extrabold ${answers[q.id] === choice ? "border-violet-500 bg-violet-50 text-violet-900 ring-1 ring-violet-400" : "border-slate-200 bg-white text-slate-700"}">${choice}</button>`).join("");
+      document.getElementById("pyqRunnerMark").textContent = flagged.has(q.id) ? "★ Marked for review" : "☆ Mark for review";
+      const prev = document.getElementById("pyqRunnerPrev");
+      prev.disabled = current === 0; prev.classList.toggle("opacity-40", current === 0);
+      document.getElementById("pyqRunnerNext").textContent = current === questions.length - 1 ? "Last question →" : "Save & Next →";
+      document.getElementById("pyqRunnerCounts").textContent = `${Object.keys(answers).length} answered · ${flagged.size} marked`;
+      document.getElementById("pyqRunnerPalette").innerHTML = questions.map((item,index) => {
+        const style = index === current ? "bg-violet-600 text-white" : flagged.has(item.id) ? "bg-amber-100 text-amber-900" : answers[item.id] ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-600";
+        return `<button type="button" data-pyq-jump="${index}" class="h-8 min-w-8 rounded-lg px-2 text-[10px] font-extrabold ${style}">${index + 1}</button>`;
+      }).join("");
+    }
+    function submitPyqTest(auto = false) {
+      if (!pyqTestState) return;
+      if (!auto && !confirm("Submit this PYQ test and see your score?")) return;
+      clearInterval(pyqTestTimer); pyqTestTimer = null;
+      let correct = 0, wrong = 0, unanswered = 0;
+      const questions = pyqTestState.questions, answers = {...pyqTestState.answers};
+      questions.forEach(q => { if (!answers[q.id]) unanswered++; else if (answers[q.id] === q.answer) correct++; else wrong++; });
+      const score = Math.round((correct - wrong / 3) * 1000) / 1000;
+      const attempt = { title:pyqTestState.title, total:questions.length, correct, wrong, unanswered, score, maxScore:questions.length, date:new Date().toISOString(), auto };
+      state.pyqTestAttempts = Array.isArray(state.pyqTestAttempts) ? state.pyqTestAttempts : [];
+      state.pyqTestAttempts.unshift(attempt); state.pyqTestAttempts = state.pyqTestAttempts.slice(0,30);
+      saveState();
+      lastPyqResultView = { attempt, questions, answers };
+      pyqTestState = null;
+      renderPyqResults(lastPyqResultView);
+      showPyqView("results");
+    }
+    function renderPyqResults(result) {
+      const {attempt, questions, answers} = result;
+      document.getElementById("pyqResultTitle").textContent = `${attempt.score.toFixed(2)} / ${attempt.maxScore.toFixed(2)}`;
+      document.getElementById("pyqResultSummary").textContent = `${attempt.correct} correct · ${attempt.wrong} incorrect · ${attempt.unanswered} unanswered${attempt.auto ? " · submitted when time ended" : ""} · −1/3 for incorrect answers`;
+      const accuracy = Math.round(attempt.correct / Math.max(1,attempt.total) * 100);
+      document.getElementById("pyqResultStats").innerHTML = [["Accuracy",`${accuracy}%`],["Correct",attempt.correct],["Incorrect",attempt.wrong],["Unanswered",attempt.unanswered],["Questions",attempt.total]].map(([label,value]) => `<div class="rounded-xl bg-slate-50 p-3 text-center"><div class="text-base font-extrabold text-slate-900">${escapeStudyText(value)}</div><div class="text-[9px] font-bold uppercase tracking-wide text-slate-500">${label}</div></div>`).join("");
+      document.getElementById("pyqResultReview").innerHTML = questions.map((q,index) => {
+        const chosen = answers[q.id], correct = chosen === q.answer;
+        const status = !chosen ? "Unanswered" : correct ? "Correct" : "Incorrect";
+        const tone = !chosen ? "text-slate-500" : correct ? "text-emerald-700" : "text-rose-700";
+        const conflict = q.answerConflict ? `<div class="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-950"><strong>Supplied keys disagree.</strong> Scored as ${escapeStudyText(q.answer)} from the verified file; the other file says ${escapeStudyText(q.answerConflict.answer)}${q.answerConflict.answerText ? ` · ${escapeStudyText(q.answerConflict.answerText)}` : ""}.</div>` : "";
+        const caution = q.answerKeyCaution ? '<span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-amber-900">Caution in source key</span>' : "";
+        return `<details class="rounded-xl border ${correct ? "border-emerald-200" : chosen ? "border-rose-200" : "border-slate-200"} bg-white p-3"><summary class="cursor-pointer flex flex-wrap items-center gap-2 text-[10px] font-bold"><span class="text-violet-700">${q.paper.replace("_", " ")} · Q${String(q.number).padStart(3,"0")}</span><span class="${tone}">${status} · your answer ${escapeStudyText(chosen || "—")} · key ${escapeStudyText(q.answer)}</span>${caution}</summary><p class="mt-2 text-xs leading-relaxed text-slate-800 whitespace-pre-wrap">${escapeStudyText(q.stem)}</p><div class="mt-2 rounded-lg bg-emerald-50 p-2 text-[10px] leading-relaxed text-emerald-950"><strong>Supplied answer:</strong> ${escapeStudyText(q.answer)}${q.answerText ? ` · ${escapeStudyText(q.answerText)}` : ""}</div>${conflict}</details>`;
+      }).join("");
+    }
+
+    function renderStudy() { setStudyView(activeStudyView); }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ["dashboard", "syllabus", "daily", "mocks", "study"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-tab") === tabName;
+        btn.classList.toggle("text-blue-600", isActive);
+        btn.classList.toggle("font-semibold", isActive);
+        btn.classList.toggle("text-slate-500", !isActive);
+      });
+      if (tabName === "dashboard") renderDashboard();
+      if (tabName === "syllabus") renderSyllabus();
+      if (tabName === "daily") renderDailyLog();
+      if (tabName === "mocks") { renderMocksAndRules(); window.MockStudio?.refresh(); }
+      if (tabName === "study") renderStudy();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.querySelectorAll("[data-study-view]").forEach(btn => btn.addEventListener("click", () => setStudyView(btn.dataset.studyView)));
+    document.getElementById("notesSubject").addEventListener("change", () => { activeStudyNoteId = null; document.getElementById("studyReader").classList.add("hidden"); renderStudyNotes(); });
+    document.getElementById("notesSearch").addEventListener("input", renderStudyNotes);
+    document.getElementById("notesPageList").addEventListener("click", event => {
+      const button = event.target.closest("[data-open-note]");
+      if (button) renderStudyNote(button.dataset.openNote);
+    });
+    document.getElementById("studyReader").addEventListener("click", event => {
+      const markButton = event.target.closest("[data-mark-note]");
+      const navButton = event.target.closest("[data-note-nav]");
+      if (markButton) {
+        const id = markButton.dataset.markNote;
+        state.studyNotes[id] = !state.studyNotes[id];
+        saveState();
+        renderStudyNotes();
+      } else if (navButton) {
+        renderStudyNote(navButton.dataset.noteNav);
+      }
+    });
+    const refreshPyqsFromFilters = () => { pyqPage = 0; renderPyqs(); };
+    document.getElementById("pyqSearch").addEventListener("input", refreshPyqsFromFilters);
+    document.getElementById("pyqModuleFilter").addEventListener("change", refreshPyqsFromFilters);
+    document.getElementById("pyqPaperFilter").addEventListener("change", refreshPyqsFromFilters);
+    document.getElementById("btnPyqStartTest").addEventListener("click", startPyqTest);
+    document.getElementById("pyqRunnerOptions").addEventListener("click", event => {
+      const button = event.target.closest("[data-pyq-answer]");
+      if (!button || !pyqTestState) return;
+      const question = pyqTestState.questions[pyqTestState.current];
+      pyqTestState.answers[question.id] = button.dataset.pyqAnswer;
+      renderPyqRunner();
+    });
+    document.getElementById("pyqRunnerPrev").addEventListener("click", () => {
+      if (!pyqTestState || pyqTestState.current <= 0) return;
+      pyqTestState.current--;
+      renderPyqRunner();
+    });
+    document.getElementById("pyqRunnerNext").addEventListener("click", () => {
+      if (!pyqTestState) return;
+      if (pyqTestState.current < pyqTestState.questions.length - 1) {
+        pyqTestState.current++;
+        renderPyqRunner();
+      } else {
+        submitPyqTest();
+      }
+    });
+    document.getElementById("pyqRunnerMark").addEventListener("click", () => {
+      if (!pyqTestState) return;
+      const id = pyqTestState.questions[pyqTestState.current].id;
+      if (pyqTestState.flagged.has(id)) pyqTestState.flagged.delete(id);
+      else pyqTestState.flagged.add(id);
+      renderPyqRunner();
+    });
+    document.getElementById("pyqRunnerPalette").addEventListener("click", event => {
+      const button = event.target.closest("[data-pyq-jump]");
+      if (!button || !pyqTestState) return;
+      pyqTestState.current = Number(button.dataset.pyqJump);
+      renderPyqRunner();
+    });
+    document.getElementById("pyqRunnerSubmit").addEventListener("click", () => submitPyqTest());
+    document.getElementById("pyqRunnerExit").addEventListener("click", () => {
+      if (!pyqTestState || !confirm("Exit this test? Your current answers will not be scored.")) return;
+      clearInterval(pyqTestTimer); pyqTestTimer = null; pyqTestState = null;
+      showPyqView("browse");
+    });
+    document.getElementById("pyqResultsBack").addEventListener("click", () => showPyqView("browse"));
+    document.getElementById("pyqList").addEventListener("click", event => {
+      const button = event.target.closest("[data-mark-pyq]");
+      if (!button) return;
+      const id = button.dataset.markPyq;
+      const value = button.dataset.markValue;
+      if (state.pyqMarks[id] === value) delete state.pyqMarks[id];
+      else state.pyqMarks[id] = value;
+      saveState();
+      renderPyqs();
+    });
+    document.getElementById("pyqPager").addEventListener("click", event => {
+      const button = event.target.closest("[data-pyq-page]");
+      if (!button || button.disabled) return;
+      pyqPage += button.dataset.pyqPage === "next" ? 1 : -1;
+      renderPyqs();
+    });
+
+    document.getElementById("btnQuickReviewDue").addEventListener("click", () => {
+      document.getElementById("filterModule").value = "all";
+      document.getElementById("filterPriority").value = "all";
+      document.getElementById("filterStatus").value = "Review Due";
+      switchTab("syllabus");
+    });
+
+    document.getElementById("syllabusSearch").addEventListener("input", renderSyllabus);
+    document.getElementById("filterModule").addEventListener("change", renderSyllabus);
+    document.getElementById("filterPriority").addEventListener("change", renderSyllabus);
+    document.getElementById("filterStatus").addEventListener("change", renderSyllabus);
+    document.getElementById("btnClearFilters").addEventListener("click", () => {
+      document.getElementById("syllabusSearch").value = "";
+      document.getElementById("filterModule").value = "all";
+      document.getElementById("filterPriority").value = "all";
+      document.getElementById("filterStatus").value = "all";
+      renderSyllabus();
+    });
+
+    document.getElementById("mtFirstPass").addEventListener("change", updateSpacedPreview);
+    document.getElementById("btnDeleteTopic").addEventListener("click",()=>{if(!confirm("Delete this topic?"))return;state.topics=state.topics.filter(x=>x.id!==editingTopicId);saveState();document.getElementById("modalTopic").classList.add("hidden");populateModuleFilter();renderSyllabus();renderDashboard();showToast("Topic deleted")});
+    document.getElementById("btnAddTopic").addEventListener("click",()=>{const title=prompt("Topic name");if(!title||!title.trim())return;const module=state.modules.find(m=>m.id===document.getElementById("filterModule").value)||state.modules[0];if(!module){showToast("Add a module first");return}state.topics.push({id:Date.now(),moduleId:module.id,moduleName:module.name,topic:title.trim(),priority:"Supporting",status:"Not Started",firstPass:state.plan.startDate,notes:""});saveState();populateModuleFilter();renderSyllabus();renderDashboard();showToast("Topic added")});
+    document.getElementById("btnManageModules").addEventListener("click",()=>{const name=prompt("New module name");if(!name||!name.trim())return;const id="custom_"+Date.now();state.modules.push({id,name:name.trim(),shortName:name.trim(),share:0.05,status:"Not Started",color:"#0f766e"});saveState();populateModuleFilter();renderDashboard();showToast("Module added")});
+    document.getElementById("btnCloseTopicModal").addEventListener("click", () => document.getElementById("modalTopic").classList.add("hidden"));
+    document.getElementById("btnSaveTopic").addEventListener("click", () => {
+      const t = state.topics.find(x => x.id === editingTopicId);
+      if (t) {
+        t.status = document.getElementById("mtStatus").value;
+        t.firstPass = document.getElementById("mtFirstPass").value;
+        t.notes = document.getElementById("mtNotes").value.trim();
+        saveState();
+        document.getElementById("modalTopic").classList.add("hidden");
+        renderSyllabus();
+        renderDashboard();
+        showToast("Topic progress saved");
+      }
+    });
+
+    document.getElementById("filterDailyStatus").addEventListener("change", renderDailyLog);
+    document.getElementById("btnCloseDailyModal").addEventListener("click", () => document.getElementById("modalDaily").classList.add("hidden"));
+    document.getElementById("btnSaveDaily").addEventListener("click", () => {
+      const d = state.dailyLog[editingDayIdx];
+      if (d) {
+        d.gaActual = document.getElementById("mdGaActual").value;
+        d.techActual = document.getElementById("mdTechActual").value;
+        d.status = document.getElementById("mdStatus").value;
+        d.techFocus = document.getElementById("mdTechFocus").value.trim();
+        d.gaFocus = document.getElementById("mdGaFocus").value.trim();
+        d.recallDue = document.getElementById("mdRecall").value.trim();
+        saveState();
+        document.getElementById("modalDaily").classList.add("hidden");
+        renderDailyLog();
+        showToast("Daily log updated");
+      }
+    });
+
+    document.getElementById("btnCloseMockModal").addEventListener("click", () => document.getElementById("modalMock").classList.add("hidden"));
+    document.getElementById("btnSaveMock").addEventListener("click", () => {
+      const m = state.mocks[editingMockIdx];
+      if (m) {
+        m.score = document.getElementById("mmScore").value;
+        m.gaScore = document.getElementById("mmGa").value;
+        m.techScore = document.getElementById("mmTech").value;
+        m.attempted = document.getElementById("mmAttempted").value;
+        m.incorrect = document.getElementById("mmIncorrect").value;
+        m.status = document.getElementById("mmStatus").value;
+        m.errorPattern = document.getElementById("mmError").value.trim();
+        m.drill = document.getElementById("mmDrill").value.trim();
+        saveState();
+        document.getElementById("modalMock").classList.add("hidden");
+        renderMocksAndRules();
+        showToast("Mock result saved");
+      }
+    });
+
+    document.getElementById("btnOpenSettings").addEventListener("click", () => {
+      document.getElementById("setHours").value = state.plan.hoursPerDay;
+      document.getElementById("setTheme").value = localStorage.getItem("syllabusTheme") || "light";
+      document.getElementById("setStartDate").value = state.plan.startDate;
+      document.getElementById("setTargetDate").value = state.plan.targetDate;
+      document.getElementById("setStudyTime").value = state.plan.studyTime || "08:00";
+      document.getElementById("setGaShare").value = Math.round(state.plan.gaShare * 100);
+      document.getElementById("setFocus").value = state.plan.currentFocus;
+      resetConfirmPending = false;
+      document.getElementById("btnResetAll").textContent = "Reset All Progress";
+      document.getElementById("modalSettings").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseSettings").addEventListener("click", () => document.getElementById("modalSettings").classList.add("hidden"));
+    document.getElementById("btnSaveSettings").addEventListener("click", () => {
+      const h = parseFloat(document.getElementById("setHours").value);
+      const g = parseFloat(document.getElementById("setGaShare").value);
+      const foc = document.getElementById("setFocus").value.trim();
+      const sd=document.getElementById("setStartDate").value, td=document.getElementById("setTargetDate").value;
+      if(sd && td && td>=sd){state.plan.startDate=sd;state.plan.targetDate=td;state.plan.days=Math.round((new Date(td+"T00:00:00")-new Date(sd+"T00:00:00"))/86400000)+1;state.dailyLog.forEach((d,i)=>{d.date=new Date(new Date(sd+"T00:00:00").getTime()+i*86400000).toISOString().slice(0,10)});}
+      state.plan.studyTime=document.getElementById("setStudyTime").value||"08:00"; applyTheme(document.getElementById("setTheme").value);
+      if (!isNaN(h) && h > 0) state.plan.hoursPerDay = h;
+      if (!isNaN(g) && g > 0 && g < 100) state.plan.gaShare = g / 100;
+      if (foc) state.plan.currentFocus = foc;
+      saveState();
+      document.getElementById("modalSettings").classList.add("hidden");
+      renderDashboard();
+      showToast("Plan settings updated");
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const content = JSON.stringify(state, null, 2);
+      if (window.AndroidDownloads?.saveTextFile) {
+        window.AndroidDownloads.saveTextFile("RRB_JE_CBT2_Progress_Backup.json", "application/json;charset=utf-8", content);
+      } else {
+        const blob = new Blob([content], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "RRB_JE_CBT2_Progress_Backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      showToast("Backup exported");
+    });
+
+    document.getElementById("inputImportJson").addEventListener("change", (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.topics)) {
+            window.MockStudio?.cancelActiveTest();
+            const existingMockData = { mockQuestionBank:state.mockQuestionBank, mockQuestionCounters:state.mockQuestionCounters, mockSelectedIds:state.mockSelectedIds, mockAttempts:state.mockAttempts };
+            state = imported;
+            state.studyNotes = state.studyNotes || {};
+            state.pyqMarks = state.pyqMarks || {};
+            state.pyqTestAttempts = Array.isArray(state.pyqTestAttempts) ? state.pyqTestAttempts : [];
+            Object.keys(existingMockData).forEach(key => { if (state[key] === undefined) state[key] = existingMockData[key]; });
+            state.mockQuestionBank = Array.isArray(state.mockQuestionBank) ? state.mockQuestionBank : [];
+            state.mockQuestionCounters = state.mockQuestionCounters && typeof state.mockQuestionCounters === "object" ? state.mockQuestionCounters : {};
+            state.mockSelectedIds = Array.isArray(state.mockSelectedIds) ? state.mockSelectedIds : [];
+            state.mockAttempts = Array.isArray(state.mockAttempts) ? state.mockAttempts : [];
+            applyStrategicWeights();
+            saveState();
+            populateModuleFilter();
+            switchTab(activeTab);
+            document.getElementById("modalSettings").classList.add("hidden");
+            showToast("Backup imported");
+          } else {
+            showToast("Invalid backup file");
+          }
+        } catch (e) {
+          showToast("Could not read JSON file");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        document.getElementById("btnResetAll").textContent = "Tap again to confirm reset";
+        return;
+      }
+      window.MockStudio?.cancelActiveTest();
+      const retainedMockData = { mockQuestionBank:state.mockQuestionBank, mockQuestionCounters:state.mockQuestionCounters, mockSelectedIds:state.mockSelectedIds, mockAttempts:state.mockAttempts };
+      state = Object.assign(cloneDefaultState(), retainedMockData);
+      state.studyNotes = {};
+      state.pyqMarks = {};
+      applyStrategicWeights();
+      saveState();
+      document.getElementById("modalSettings").classList.add("hidden");
+      populateModuleFilter();
+      switchTab("dashboard");
+      showToast("Progress reset to defaults");
+    });
+
+    // Init
+    populateModuleFilter();
+    initStudyControls();
+    renderDashboard();
+    window.MockStudio?.init({ getState:() => state, saveState, showToast });
+    if (location.hash === "#desk-pyqs") { switchTab("study"); setStudyView("pyqs"); }
+    document.addEventListener("click", event => {
+      const resource = event.target.closest('a[href^="reference/"]');
+      if (resource && window.AndroidDownloads?.saveReference) {
+        event.preventDefault();
+        window.AndroidDownloads.saveReference(resource.getAttribute("href").split("/").pop());
+      }
+    });
+    if (typeof lucide !== "undefined") lucide.createIcons();
+  </script>
+</body>
+</html>

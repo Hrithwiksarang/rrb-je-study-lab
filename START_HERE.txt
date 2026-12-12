@@ -1,0 +1,9 @@
+RRB JE STUDY LAB v2.0.1
+
+On Windows, extract the entire project and double-click Open Study Lab.html.
+On Android, download RRB_JE_Study_Lab_v2.0.1.apk from the v2.0.1 release and open it.
+To edit the Android app, open the extracted project directory in Android Studio.
+
+Open Project tools inside the app for the original tracker, Tutrix Studio
+and the supplied reference materials. See README.md for backups and builds.
+

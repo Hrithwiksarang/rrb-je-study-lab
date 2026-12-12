@@ -1,0 +1,10 @@
+.gradle/
+.idea/
+build/
+local.properties
+__pycache__/
+*.py[cod]
+*.apk
+*.aab
+*.jks
+*.keystore

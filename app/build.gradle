@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.syllabustracker.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.syllabustracker.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 12
+        versionName '2.0.1'
+    }
+}

@@ -1,0 +1,22 @@
+title: RRB JE Mechanical — Sample Practice Set
+duration_minutes: 30
+subject: RRB JE Mechanical
+questions:
+  - topic: Thermal Engineering
+    subtopic: Air Standard Cycles
+    cognitive_type: Applied
+    question: >-
+      For an ideal Otto cycle, temperatures at the start and end of compression are 300 K and 600 K.
+      What is the air-standard efficiency?
+    options:
+      - "87%"
+      - "78%"
+      - "60%"
+      - "50%"
+    answer: D
+    explanation: >-
+      For an ideal Otto cycle, efficiency = 1 − T1/T2.
+      = 1 − 300/600 = 0.50 = 50%.
+    source_exam: "Sample only — replace with the paper/source"
+    marks: 1
+    negative_marks: 0.333

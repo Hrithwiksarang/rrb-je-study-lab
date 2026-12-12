@@ -1,0 +1,16 @@
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .25em .1em .4em;
+}
+
+.katex-display > .katex {
+  min-width: 100%;
+  width: max-content;
+}
+
+[data-study-tex="display"] {
+  display: block;
+  min-width: 0;
+}
